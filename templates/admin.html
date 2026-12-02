@@ -1,0 +1,32 @@
+<header class="ad-header"><a href="/" class="ad-brand"><span class="ad-brand-mark" aria-hidden="true">↗</span>Travel routes</a><nav aria-label="管理台导航"><a href="/">返回旅行站</a><a href="/expenses/">旅行账本 ↗</a></nav></header>
+__ACCOUNT__
+<main class="ad-main">
+  <div class="ad-heading"><div><p class="ad-eyebrow">TRAVEL ROUTES / 管理台</p><h1>旅行站管理台</h1><p class="ad-intro">管理账号、找回密码，查看 AI 用量和预算。</p></div><span class="ad-heading-mark" aria-hidden="true">↗</span></div>
+  <section id="ad-access" class="ad-panel"><h2>登录管理账号</h2><p id="ad-access-message">使用管理账号登录后，即可查看管理台。</p><button id="ad-login" type="button">登录账号</button></section>
+  <section id="ad-content" hidden>
+    <nav class="ad-tabs" role="tablist" aria-label="管理内容"><button id="ad-tab-accounts" role="tab" type="button" aria-selected="true" aria-controls="ad-accounts">账号管理</button><button id="ad-tab-ai" role="tab" tabindex="-1" type="button" aria-selected="false" aria-controls="ad-ai">AI 调用</button></nav>
+    <section id="ad-ai" hidden role="tabpanel" aria-labelledby="ad-tab-ai">
+      <div class="ad-tools"><div><h2>AI 调用情况</h2><p class="ad-caption">查看每日用量、服务状态与失败原因。</p></div></div>
+      <section id="ad-budget" hidden class="ad-budget" aria-label="每日 AI 预算"><form id="ad-budget-form">
+        <div class="ad-budget-heading"><div><h3>每日 AI 预算</h3><p>全站所有用户的创建与调整共用，按北京时间每天重置。</p></div><output id="ad-budget-value" for="ad-budget-slider ad-budget-number"></output></div>
+        <label class="ad-budget-range-label" for="ad-budget-slider">每日预算滑块（美元）</label><input id="ad-budget-slider" type="range" min="0" max="11" step="1" value="1"><div class="ad-budget-scale" aria-hidden="true"><span>0 · 暂停</span><span>$1</span><span>$100</span></div>
+        <div class="ad-budget-fields"><label>精确金额（美元 / 天）<input id="ad-budget-number" type="number" min="0" max="100" step="0.01" value="0.05" required></label><label class="ad-budget-check"><input id="ad-budget-unlimited" type="checkbox">不设金额上限</label></div>
+        <p>保存后新请求立即使用此设置；已开始的请求不受影响。按最大用量保守预留，可能在实际费用达到预算前停止调用；取消金额上限后，次数限制仍有效。</p>
+        <div class="ad-tools"><button id="ad-budget-save" type="submit">保存预算</button><button id="ad-budget-reload" type="button">重新读取</button><span id="ad-budget-status" role="status" aria-live="polite"></span></div>
+      </form></section>
+      <div class="ad-ai-filter"><label>统计日期<input type="date" id="ad-ai-date"></label><button type="button" id="ad-ai-refresh">刷新调用记录 ↻</button></div>
+      <p id="ad-ai-status" role="status" aria-live="polite"></p><div id="ad-ai-config"></div><div class="ad-stats" id="ad-ai-stats"></div><p id="ad-ai-users"></p>
+      <div class="ad-table-wrap"><table><thead><tr><th>时间（北京）</th><th>账号 / 行程</th><th>模型</th><th>结果</th><th>输入 / 输出 Token</th><th>耗时</th><th>估算费用</th></tr></thead><tbody id="ad-ai-records"></tbody></table></div>
+    </section>
+    <div id="ad-accounts" role="tabpanel" aria-labelledby="ad-tab-accounts">
+    <div class="ad-stats" id="ad-stats"></div>
+    <div class="ad-tools"><div><h2>账号列表</h2><p class="ad-caption">统计仅包含当前页；停用账号会保留原有资料。</p></div><button id="ad-refresh" type="button">刷新列表 ↻</button></div>
+    <p id="ad-status" role="status" aria-live="polite"></p>
+    <div class="ad-table-wrap"><table><thead><tr><th>账号</th><th>注册时间</th><th>旅行 / 账本</th><th>费用记录</th><th>状态</th><th>操作</th></tr></thead><tbody id="ad-users"></tbody></table></div>
+    <div class="ad-tools ad-pagination"><button id="ad-first" type="button" hidden>返回第一页</button><button id="ad-next" type="button" hidden>下一页 →</button></div>
+    <aside class="ad-help" aria-labelledby="ad-help-title"><span class="ad-help-icon" aria-hidden="true">?</span><div><h2 id="ad-help-title">有人忘记密码了？</h2><p>有恢复码：在登录窗口选择「忘记密码」，自行设置新密码。恢复码也丢失：先核实账号本人身份，再点对应账号的「生成重置码」。重置码 30 分钟有效、仅可使用一次，请私下交给本人。</p><p>管理账号请使用本人保存的恢复码找回；这里不支持重置管理账号。</p></div></aside>
+    </div>
+  </section>
+  <dialog id="ad-confirm" aria-labelledby="ad-confirm-title"><h2 id="ad-confirm-title"></h2><p id="ad-confirm-copy"></p><p id="ad-confirm-error" role="alert"></p><div class="ad-tools"><button id="ad-confirm-cancel" type="button">取消</button><button id="ad-confirm-submit" type="button">确认</button></div></dialog>
+  <dialog id="ad-reset-result" aria-labelledby="ad-reset-title"><p class="ad-eyebrow">密码找回</p><h2 id="ad-reset-title">临时重置码已生成</h2><p id="ad-reset-for"></p><code id="ad-reset-code" tabindex="0" aria-label="临时重置码"></code><p id="ad-reset-expiry"></p><p>请把重置码私下交给账号本人。对方在登录窗口选择「忘记密码」，输入账号、重置码和新密码。完成后旧密码与旧登录失效，旅行和账本仍保留。</p><p id="ad-reset-copy-status" role="status" aria-live="polite"></p><div class="ad-tools"><button id="ad-reset-copy" type="button">复制重置码</button><button id="ad-reset-done" type="button">完成并关闭</button></div><p class="ad-caption">重置码仅在此显示，关闭后无法再次查看；需要时可以重新生成。</p></dialog>
+</main>

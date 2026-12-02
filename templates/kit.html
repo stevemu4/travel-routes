@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#181a3d">
+<meta name="robots" content="noindex,nofollow">
+<title>同行空间 · Travel Routes</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/base.css?v=6">
+<link rel="stylesheet" href="/assets/kit.css?v=1">
+<script src="/assets/site.js?v=5" defer></script>
+</head>
+<body class="kit-page">
+<a class="skip-link" href="#kit-main">跳到内容</a>
+<header class="kit-header">
+  <a class="brand" href="/" aria-label="返回旅行路线首页"><span class="brand-mark" aria-hidden="true">↗</span><span>Travel routes</span></a>
+  <a id="kit-back" class="kit-back" href="/">返回行程</a>
+</header>
+<main id="kit-main" class="kit-main" tabindex="-1">
+  <p class="kit-eyebrow">同行空间</p>
+  <h1 id="kit-title">行前清单 · 行程包 · 应急卡</h1>
+  <label class="kit-route" id="kit-route-label" hidden>路线 <select id="kit-route"></select></label>
+  <section class="kit-sync" aria-live="polite">
+    <p id="kit-status">正在读取此设备上的内容…</p>
+    <div id="kit-sync-actions" class="kit-actions"></div>
+  </section>
+  <nav class="kit-tabs" aria-label="同行空间分区">
+    <button type="button" data-tab="checklist" aria-pressed="true">行前清单 <span id="count-checklist"></span></button>
+    <button type="button" data-tab="pack" aria-pressed="false">行程包 <span id="count-pack"></span></button>
+    <button type="button" data-tab="emergency" aria-pressed="false">应急卡</button>
+  </nav>
+
+  <section id="tab-checklist" class="kit-panel">
+    <form id="form-checklist" class="kit-form" autocomplete="off">
+      <input type="hidden" name="itemId">
+      <label class="wide">要做的事 / 要带的东西<input name="text" maxlength="200" required placeholder="例如：订卡特拉冰洞下午场"></label>
+      <label>类型<select name="kind"><option value="task">任务</option><option value="item">物品</option></select></label>
+      <details class="kit-assignment"><summary>负责人和截止日（选填）</summary><div>
+        <label>负责人<input name="owner" maxlength="40" list="kit-owners" placeholder="谁来办 / 谁来带"></label>
+        <label>截止日<input name="due" type="date"></label>
+      </div></details>
+      <div class="kit-actions"><button type="submit" class="kit-primary">加入清单</button><button type="button" data-cancel hidden>取消修改</button></div>
+      <datalist id="kit-owners"></datalist>
+    </form>
+    <div class="kit-filters" role="group" aria-label="筛选清单">
+      <button type="button" data-filter="open" aria-pressed="true">未完成</button><button type="button" data-filter="all" aria-pressed="false">全部</button><button type="button" data-filter="task" aria-pressed="false">任务</button><button type="button" data-filter="item" aria-pressed="false">物品</button>
+    </div>
+    <div id="list-checklist"></div>
+  </section>
+
+  <section id="tab-pack" class="kit-panel" hidden>
+    <p class="kit-lead">订单确认码、入住方式、房东电话、租车合同要点。<b>这些内容只保存在你的设备和同一本共享账本的成员之间，不会出现在公开行程页。</b>护照号和银行卡号不要写在这里。</p>
+    <form id="form-pack" class="kit-form" autocomplete="off">
+      <input type="hidden" name="itemId">
+      <label class="wide">属于哪一站<select name="stopKey"></select></label>
+      <label class="wide">标题<input name="title" maxlength="80" required placeholder="例如：入住方式 / 确认码"></label>
+      <label class="wide">内容<textarea name="body" maxlength="2000" rows="4" placeholder="例如：自助入住，钥匙盒在 3 号楼门口；确认码 …；房东 +354 …"></textarea></label>
+      <div class="kit-actions"><button type="submit" class="kit-primary">保存到行程包</button><button type="button" data-cancel hidden>取消修改</button></div>
+    </form>
+    <div id="list-pack"></div>
+  </section>
+
+  <section id="tab-emergency" class="kit-panel" hidden>
+    <p class="kit-lead">公开的紧急电话随离线行程一起保存。保险热线、租车救援、保单号这类只属于你们的号码，加在下面的「我们的联系人」里。</p>
+    <h2>紧急电话与官方渠道</h2>
+    <ul id="list-emergency" class="kit-cards"></ul>
+    <h2>我们的联系人 <small>仅同行人可见</small></h2>
+    <form id="form-contacts" class="kit-form" autocomplete="off">
+      <input type="hidden" name="itemId">
+      <label>名称<input name="label" maxlength="80" required placeholder="例如：保险 24 小时热线"></label>
+      <label>号码或内容<input name="value" maxlength="200" required placeholder="+86 …"></label>
+      <div class="kit-actions"><button type="submit" class="kit-primary">保存联系人</button><button type="button" data-cancel hidden>取消修改</button></div>
+    </form>
+    <ul id="list-contacts" class="kit-cards"></ul>
+  </section>
+  <p id="kit-notice" class="kit-notice" role="status" aria-live="polite"></p>
+</main>
+<script>window.TRAVEL_KIT_ROUTES = __KIT_ROUTES__;</script>
+<script src="/assets/kit-core.js?v=1"></script>
+<script src="/assets/kit-sync.js?v=1"></script>
+<script src="/assets/route-data.js"></script>
+<script src="/assets/kit.js?v=1"></script>
+</body>
+</html>

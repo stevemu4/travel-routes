@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#edf4fa">
+  <title>登录 · 旅行站</title><link rel="icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/login.css"><script src="/assets/login.js" defer></script>
+</head>
+<body>
+  <header class="login-header"><a class="login-brand" href="/" aria-label="旅行站首页"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 5-15 11-1-1 11-15 5Z"/><path d="m4 20 9-9"/><circle cx="14" cy="10" r="2.5"/></svg><span>TRAVEL ROUTES</span></a><span class="login-header-note">行程 · 记账 · 备忘</span></header>
+  <main class="login-layout">
+    <section class="login-intro">
+      <h2>规划行程，<br>管理旅行开支。</h2>
+      <p>集中查看每日路线、记录同行开支、整理出行清单和备忘。</p>
+      <div class="journey-cards" aria-hidden="true">
+        <div class="journey-card"><span>01 / ITINERARY</span><i>↗</i></div>
+        <div class="journey-card"><span>02 / EXPENSES</span><i>↗</i></div>
+        <div class="journey-card"><span>03 / CHECKLIST</span><i>↗</i></div>
+        <div class="journey-card"><span>04 / TRAVEL NOTES</span><svg viewBox="0 0 300 48" fill="none"><path d="M10 35h55c28 0 26-23 55-23h49c24 0 29 23 54 23h67" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="10" cy="35" r="4" fill="currentColor"/><circle cx="144" cy="12" r="4" fill="currentColor"/><path d="m283 28 7 7-7 7" stroke="currentColor" stroke-width="1.5"/></svg><i>↗</i></div>
+      </div>
+    </section>
+    <section class="login-card" aria-labelledby="login-title">
+      <div id="login-fields">
+        <h1 id="login-title">欢迎回来</h1><p id="login-description">登录后管理行程、账本、清单和备忘。</p>
+        <div class="login-tabs" role="group" aria-label="账号操作"><button id="mode-login" aria-pressed="true" type="button">登录</button><button id="mode-register" aria-pressed="false" type="button">注册</button></div>
+        <form id="login-form" novalidate>
+          <label for="username">账号名</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required aria-describedby="name-hint login-error" placeholder="输入你的旅行账号">
+          <p class="field-hint" id="name-hint" hidden>4–40 位字母、数字、下划线或短横线，首位为字母或数字</p>
+          <label for="password" id="password-label">密码</label><div class="password-field"><input id="password" aria-describedby="login-error" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="128" required placeholder="输入密码"><button id="password-show" type="button" aria-label="显示密码" aria-pressed="false">显示</button></div>
+          <div id="recovery-field" hidden><label for="recovery-input">恢复码 / 临时重置码</label><input id="recovery-input" aria-describedby="login-error" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100"><p class="field-hint">使用注册时保存的恢复码，或向管理员申请临时重置码。</p></div>
+          <p id="login-error" role="alert"></p><button id="login-submit" class="primary" type="submit">登录旅行站</button>
+          <button id="mode-recover" class="text-button" type="button">忘记密码？</button>
+        </form>
+        <div class="guest-entry"><button id="guest-enter" class="secondary" type="button">以访客身份浏览</button><p>可查看公开路线和每日攻略。</p></div>
+      </div>
+      <div id="login-recovery" hidden><h1>收好你的恢复码</h1><p>忘记密码时，这是找回账号的凭证。重置密码后，旧恢复码失效。</p><code id="recovery-code"></code><button id="recovery-copy" class="secondary" type="button">复制恢复码</button><button id="recovery-download" class="secondary" type="button">下载恢复码</button><p id="copy-status" role="status"></p><button id="recovery-continue" class="primary" type="button">我已保存，进入旅行站</button></div>
+      <p id="login-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body></html>

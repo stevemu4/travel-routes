@@ -1,0 +1,16 @@
+{
+  "name": "travel-routes-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:public": "node scripts/check-public-assets.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs && npm run check:public"
+  },
+  "dependencies": {
+    "@edgeone/pages-blob": "0.0.14"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

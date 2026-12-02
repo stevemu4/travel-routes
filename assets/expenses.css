@@ -1,0 +1,654 @@
+/* Warm paper, charcoal actions, terracotta accents. Shared by all ledger surfaces. */
+body[data-expenses-page=standalone],#travel-expenses{
+ --ex-paper:light-dark(#f7f5f0,#2e2819);--ex-surface:light-dark(#fffdf9,#302308);--ex-ink:light-dark(#2c2925,#c8d0d8);--ex-muted:light-dark(#6d665d,#8c9cad);
+ --ex-line:light-dark(#e4ded4,#443a2b);--ex-line-strong:light-dark(#b9aea0,#6e6151);--ex-accent:light-dark(#2c2925,#c8d0d8);--ex-accent-hover:light-dark(#494137,#b0bcc7);
+ --ex-on-accent:light-dark(#fffdf9,#302308);--ex-soft:light-dark(#eee9e0,#3b3221);--ex-hover:light-dark(#f3efe7,#362d1b);--ex-mark:light-dark(#ba6846,#bd6e4e);
+ --ex-track:light-dark(#e8ded0,#4a3a24);--ex-focus:light-dark(#bd7655,#b56a46);--ex-danger:light-dark(#a34432,#cf7261);--ex-success:light-dark(#326e55,#90cdb3);
+ --ex-shadow:light-dark(#382d2012,#dbcebf12);--ex-backdrop:light-dark(#28231d66,#dcd6ce66);
+ --travel-ink:var(--ex-ink);--travel-muted:var(--ex-muted);--travel-accent:var(--ex-accent);--travel-line:var(--ex-line)
+}
+body[data-expenses-page=standalone]{background:var(--ex-paper);color:var(--ex-ink)}
+/* Page chrome follows the ledger palette without recoloring itinerary pages. */
+body[data-expenses-page=standalone] #journey-nav{background:light-dark(#f7f5f0f5,#2e2819f5);border-color:var(--ex-line)}
+body[data-expenses-page=standalone] #journey-nav a{color:var(--ex-muted)}@media (hover: hover) and (pointer: fine){
+body[data-expenses-page=standalone] #journey-nav a:hover{background:var(--ex-soft);color:var(--ex-ink)}}
+body[data-expenses-page=standalone] #journey-nav a[aria-current]{background:var(--ex-soft);border-color:var(--ex-line-strong);color:var(--ex-ink);box-shadow:none}
+body[data-expenses-page=standalone] #journey-nav small,
+body[data-expenses-page=standalone] #journey-nav a[aria-current] small{color:var(--ex-muted)}
+body[data-expenses-page=standalone] #journey-nav a:focus-visible{outline-color:var(--ex-focus)}
+#travel-expenses #travel-account button,#travel-expenses #travel-account #account-dialog input{background:var(--ex-surface);border-color:var(--ex-line);color:var(--ex-ink)}@media (hover: hover) and (pointer: fine){
+@media (hover:hover) and (pointer:fine){#travel-expenses #travel-account button:hover{background:var(--ex-hover);border-color:var(--ex-line-strong)}}}
+#travel-expenses #travel-account :is(button,input,a):focus-visible{outline-color:var(--ex-focus)}
+#travel-expenses #travel-account .account-save-state{background:var(--ex-soft);border-color:var(--ex-line)}
+#travel-expenses #travel-account .account-save-label,#travel-expenses #travel-account #cloud-status{color:var(--ex-muted)}
+#travel-expenses #travel-account #cloud-status:before{background:var(--ex-muted)}
+#travel-expenses #travel-account #cloud-status[data-state=synced]:before{background:var(--ex-success)}
+#travel-expenses #travel-account #cloud-status[data-state=pending]:before{background:var(--ex-mark)}
+#travel-expenses #travel-account #cloud-status[data-state=error]:before{background:var(--ex-danger)}
+#travel-expenses #travel-account .account-save-state:has([data-state=synced]){background:light-dark(#edf2ec,#222e20);border-color:light-dark(#cedbcd,#354834)}
+#travel-expenses #travel-account .account-save-state:has([data-state=error]){background:light-dark(#faeee7,#3f1f0d);border-color:light-dark(#dfc5b6,#623f2b)}
+#travel-expenses #travel-account #account-open{background:var(--ex-surface);color:var(--ex-ink);border-color:var(--ex-line-strong);box-shadow:none}@media (hover: hover) and (pointer: fine){
+@media (hover:hover) and (pointer:fine){#travel-expenses #travel-account #account-open:hover{background:var(--ex-hover)}}}
+#travel-expenses #travel-account #account-dialog{background:var(--ex-surface);border-color:var(--ex-line);box-shadow:0 24px 80px var(--ex-shadow)}
+#travel-expenses #travel-account #account-dialog::backdrop{background:var(--ex-backdrop)}
+#travel-expenses #travel-account :is(.account-mode-tabs,#account-cancel,#guest-import,#recovery-code){background:var(--ex-soft);color:var(--ex-ink)}
+#travel-expenses #travel-account .account-mode-tabs button[aria-pressed=true]{background:var(--ex-surface);color:var(--ex-ink);box-shadow:0 2px 6px var(--ex-shadow)}
+#travel-expenses #travel-account :is(#account-submit,#recovery-done){background:var(--ex-accent);border-color:var(--ex-accent);color:var(--ex-on-accent)}
+@media (hover:hover) and (pointer:fine){#travel-expenses #travel-account :is(#account-submit,#recovery-done):hover{background:var(--ex-accent-hover)}}
+#travel-expenses #travel-account :is(#account-logout,#account-error){color:var(--ex-danger)}
+#travel-expenses{max-width:1240px;min-height:100dvh;margin:auto;color:var(--ex-ink);font-family:var(--travel-font,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif);font-size:15px;line-height:1.65}
+#travel-expenses[hidden],#travel-expenses [hidden],#travel-directions[hidden],body[data-expenses-page=standalone] #travel-directions{display:none!important}
+#travel-expenses *{box-sizing:border-box}
+#travel-expenses :is(h1,h2,h3,p){margin:0}
+#travel-expenses h1{font-size:clamp(30px,3.5vw,43px);line-height:1.25;letter-spacing:-.045em;font-weight:600;overflow-wrap:anywhere}
+#travel-expenses h2{font-size:19px;letter-spacing:-.02em;font-weight:600;line-height:1.5}
+#travel-expenses h3{font-size:17px;font-weight:500}
+#travel-expenses :is(button,input,select,textarea){font:inherit;color:inherit}
+#travel-expenses button{cursor:pointer}
+#travel-expenses button:disabled{opacity:.5;cursor:default}
+#travel-expenses :is(button,input,select,textarea,summary,a,[tabindex]):focus-visible{outline:3px solid var(--ex-focus);outline-offset:3px}
+#travel-expenses .ex-header{display:flex;align-items:center;gap:24px;padding:22px 36px;border-bottom:1px solid var(--ex-line);flex-wrap:wrap}
+#travel-expenses .ex-brand{color:var(--ex-accent);text-decoration:none;letter-spacing:.1em;font-size:14px;font-weight:650;white-space:nowrap}
+#travel-expenses .ex-header>.ex-actions{gap:4px;margin-left:0}
+#travel-expenses .ex-header>.ex-actions .ex-button{border:0;background:none;color:var(--ex-muted);font-size:14px;padding-inline:10px}
+#travel-expenses #travel-account{padding:0;margin:0 0 0 auto;flex-basis:100%;order:3}
+#travel-expenses #travel-account .account-toolbar{justify-content:flex-end}
+#travel-expenses .ex-main{padding:48px 36px 40px}
+#travel-expenses .ex-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:36px}
+#travel-expenses .ex-eyebrow{color:var(--ex-accent);font-size:12px;font-weight:600;letter-spacing:.15em;margin-bottom:12px}
+#travel-expenses #ex-context{margin-top:12px}
+#travel-expenses .ex-muted{color:var(--ex-muted);font-size:14px;line-height:1.7}
+#travel-expenses .ex-actions{display:flex;gap:8px;flex-wrap:wrap}
+#travel-expenses .ex-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--ex-line);border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ex-surface);white-space:normal;font-size:14px;font-weight:500;text-decoration:none;line-height:1.5;transition:none}@media (hover: hover) and (pointer: fine){
+#travel-expenses .ex-button:hover{background:var(--ex-hover);border-color:var(--ex-line-strong)}}
+#travel-expenses .ex-primary{background:var(--ex-accent);color:var(--ex-on-accent);border-color:var(--ex-accent);box-shadow:0 3px 8px var(--ex-shadow)}@media (hover: hover) and (pointer: fine){
+#travel-expenses .ex-primary:hover{background:var(--ex-accent-hover);border-color:var(--ex-accent-hover)}}
+#travel-expenses .ex-danger{color:var(--ex-danger)}
+#travel-expenses .ex-tabs{display:flex;gap:32px;border-bottom:1px solid var(--ex-line);margin-bottom:28px}
+#travel-expenses .ex-tabs button{border:0;border-radius:0;background:none;padding:12px 0 15px;border-bottom:2px solid transparent;color:var(--ex-muted);font-size:14px}
+#travel-expenses .ex-tabs [aria-pressed=true]{border-bottom-color:var(--ex-accent);color:var(--ex-accent);font-weight:600}
+#travel-expenses #ex-notice:not(:empty){padding:14px 18px;background:var(--ex-soft);margin:16px 0;border-radius:10px;overflow-wrap:anywhere}
+#travel-expenses .ex-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:28px;background:var(--ex-surface);border:1px solid var(--ex-line);border-radius:16px;overflow:hidden}
+#travel-expenses .ex-stat{padding:26px 24px;min-width:0;border-right:1px solid var(--ex-line)}
+#travel-expenses .ex-stat:last-child{border:0}
+#travel-expenses .ex-stat-main{background:var(--ex-accent);color:var(--ex-on-accent);border:0}
+#travel-expenses .ex-stat span{font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-stat strong{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.045em;line-height:1.3;font-variant-numeric:tabular-nums;margin:17px 0 12px;overflow-wrap:anywhere}
+#travel-expenses .ex-stat p{font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-stat-main :is(span,p){color:var(--ex-on-accent)}
+#travel-expenses .ex-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#travel-expenses .ex-panel{background:var(--ex-surface);border:1px solid var(--ex-line);padding:28px;border-radius:16px;margin-bottom:24px;min-width:0}
+#travel-expenses .ex-panel h2{margin-bottom:18px}
+#travel-expenses .ex-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+#travel-expenses .ex-section-head h2{margin:0}
+#travel-expenses .ex-section-head>.ex-button{border:0;background:none;color:var(--ex-accent);padding:6px 0}
+#travel-expenses .ex-budget{padding:18px 0;border-bottom:1px solid var(--ex-line)}
+#travel-expenses .ex-budget:last-child{border:0;padding-bottom:0}
+#travel-expenses .ex-budget>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+#travel-expenses .ex-budget strong{font-weight:500}
+#travel-expenses .ex-budget p{font-size:12px;color:var(--ex-muted)}
+#travel-expenses progress{appearance:none;width:100%;height:5px;border:0;border-radius:8px;overflow:hidden;margin:16px 0 10px;background:var(--ex-soft)}
+#travel-expenses progress::-webkit-progress-bar{background:var(--ex-soft)}
+#travel-expenses progress::-webkit-progress-value{background:var(--ex-mark);border-radius:8px}
+#travel-expenses progress::-moz-progress-bar{background:var(--ex-mark)}
+#travel-expenses .ex-budget>.ex-button{margin-top:12px}
+#travel-expenses .ex-category{display:grid;grid-template-columns:65px 1fr auto;gap:16px;align-items:center;font-size:14px;padding:12px 0}
+#travel-expenses meter{width:100%;height:6px;background:var(--ex-soft);border-radius:8px}
+#travel-expenses meter::-webkit-meter-bar{background:var(--ex-soft);border:0}
+#travel-expenses meter::-webkit-meter-optimum-value{background:var(--ex-mark)}
+#travel-expenses meter::-moz-meter-bar{background:var(--ex-mark)}
+#travel-expenses .ex-category strong{font-weight:500;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-entry{border-top:1px solid var(--ex-line)}
+#travel-expenses .ex-entry>summary{display:flex;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none}
+#travel-expenses .ex-entry>summary::-webkit-details-marker{display:none}
+#travel-expenses .ex-entry>summary:after{content:'⌄';color:var(--ex-muted);font-size:14px}
+#travel-expenses .ex-entry[open]>summary:after{transform:rotate(180deg)}
+#travel-expenses .ex-entry-icon{display:grid;place-items:center;background:var(--ex-soft);border-radius:14px;width:46px;height:46px;flex-shrink:0;color:var(--ex-accent)}
+#travel-expenses .ex-entry-icon svg{width:23px;height:23px}
+#travel-expenses .ex-entry-copy{flex:1;min-width:0}
+#travel-expenses .ex-entry-copy strong{display:block;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+#travel-expenses .ex-entry small{display:block;font-size:12px;color:var(--ex-muted);margin-top:5px;line-height:1.6}
+#travel-expenses .ex-entry-money{text-align:right;font-variant-numeric:tabular-nums;font-size:19px;letter-spacing:-.02em;flex-shrink:0}
+#travel-expenses .ex-refund{color:var(--ex-success)}
+#travel-expenses .ex-entry-detail{padding:0 0 22px 62px;font-size:14px;color:var(--ex-muted);overflow-wrap:anywhere}
+#travel-expenses .ex-entry-detail .ex-actions{margin-top:14px}
+#travel-expenses .ex-empty{padding:35px 0;color:var(--ex-muted);font-size:14px}
+#travel-expenses section.ex-empty{text-align:center;padding:64px 28px;border-style:dashed;background:var(--ex-surface)}
+#travel-expenses .ex-empty h2,#travel-expenses .ex-empty h3{color:var(--ex-ink)}
+#travel-expenses .ex-empty p{margin:10px 0 24px}
+#travel-expenses .ex-filters{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+#travel-expenses label{display:grid;gap:8px;min-width:0;font-size:14px;color:var(--ex-muted)}
+#travel-expenses .ex-filters label{flex:1;min-width:150px}
+#travel-expenses input:not([type=checkbox]):not([type=radio]),#travel-expenses select,#travel-expenses textarea{width:100%;min-width:0;min-height:46px;background:var(--ex-surface);border:1px solid var(--ex-line);border-radius:9px;padding:10px 12px;font-size:16px;color:var(--ex-ink)}
+#travel-expenses input::placeholder,#travel-expenses textarea::placeholder{color:var(--ex-muted)}
+#travel-expenses input:disabled,#travel-expenses select:disabled{color:var(--ex-muted);background:var(--ex-soft)}
+#travel-expenses input[type=checkbox],#travel-expenses input[type=radio]{width:18px;height:18px;accent-color:var(--ex-accent);flex-shrink:0;margin:0}
+#travel-expenses .ex-check{display:flex;align-items:center;gap:10px;min-height:44px}
+#travel-expenses .ex-transfer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--ex-line);overflow-wrap:anywhere;font-size:14px}
+#travel-expenses .ex-transfer strong{font-weight:500}
+#travel-expenses .ex-transfer p{margin-top:4px;color:var(--ex-accent)}
+#travel-expenses .ex-transfer .ex-button{flex-shrink:0}
+#travel-expenses .ex-table-wrap{overflow-x:auto}
+#travel-expenses table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#travel-expenses td,#travel-expenses th{text-align:right;padding:16px 12px;border-bottom:1px solid var(--ex-line);font-weight:400}
+#travel-expenses th:first-child{text-align:left}
+#travel-expenses thead{color:var(--ex-muted);font-size:12px}
+#travel-expenses .ex-footnote{font-size:12px;color:var(--ex-muted);line-height:1.8;margin-top:8px}
+#travel-expenses #ex-dialog{border:1px solid var(--ex-surface);border-radius:20px;padding:28px;width:min(560px,calc(100% - 28px));max-height:92dvh;overflow-y:auto;color:var(--ex-ink);background:var(--ex-surface);box-shadow:0 32px 100px var(--ex-shadow)}
+#travel-expenses #ex-dialog[data-mode=entry]{width:min(990px,calc(100% - 28px))}
+#travel-expenses #ex-dialog::backdrop{background:var(--ex-backdrop);backdrop-filter:blur(6px)}
+#travel-expenses .ex-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+#travel-expenses .ex-dialog-head h2{font-size:24px}
+#travel-expenses .ex-dialog-head .ex-button{border:0;background:var(--ex-soft);border-radius:24px;font-size:12px}
+#travel-expenses #ex-form-content,#travel-expenses .ex-entry-fields{display:grid;gap:18px;min-width:0}
+#travel-expenses .ex-entry-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+#travel-expenses .ex-entry-refund{grid-template-columns:1fr;max-width:580px;margin:auto;width:100%}
+#travel-expenses .ex-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#travel-expenses .ex-amount-field input{font-size:28px!important;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ex-accent)!important}
+#travel-expenses :is(#ex-entry-amount,#ex-entry-currency,#ex-entry-payer){height:52px;min-height:52px;border-radius:9px;padding:10px 12px}
+#travel-expenses .ex-form-grid:has(.ex-amount-field){align-items:end}
+#travel-expenses .ex-inset{display:grid;gap:14px;background:var(--ex-soft);padding:18px;border-radius:12px;font-size:14px}
+#travel-expenses .ex-total{font-size:16px;font-weight:500;color:var(--ex-accent);padding-bottom:16px;border-bottom:1px solid var(--ex-line);font-variant-numeric:tabular-nums}
+#travel-expenses fieldset{border:1px solid var(--ex-line);padding:18px;border-radius:12px;min-width:0;display:grid;gap:12px;margin:0}
+#travel-expenses legend{padding:0 7px;font-size:14px;font-weight:500}
+#travel-expenses .ex-share-row{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center;margin:8px 0}
+#travel-expenses .ex-person-row{display:grid;grid-template-columns:65px 1fr auto;gap:10px;margin-bottom:12px;align-items:center}
+#travel-expenses #ex-error{color:var(--ex-danger);font-size:14px;margin-top:14px}
+#travel-expenses #ex-error:empty{display:none}
+#travel-expenses .ex-dialog-footer{display:flex;justify-content:flex-end;gap:12px;padding-top:20px;margin-top:24px;border-top:1px solid var(--ex-line);background:var(--ex-surface);position:sticky;bottom:-28px;padding-bottom:8px}
+#travel-expenses .ex-dialog-footer .ex-primary{min-width:140px}
+#travel-expenses textarea{resize:vertical;line-height:1.7}
+#travel-expenses summary{cursor:pointer}
+#travel-expenses .ex-ledger-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#travel-expenses .ex-ledger-card{display:flex;flex-direction:column;gap:26px;margin:0;padding:30px;transition:none}@media (hover: hover) and (pointer: fine){
+#travel-expenses .ex-ledger-card:hover{border-color:var(--ex-line-strong);box-shadow:0 12px 30px var(--ex-shadow)}}
+#travel-expenses .ex-ledger-card h2{font-size:23px;margin-bottom:10px;overflow-wrap:anywhere}
+#travel-expenses .ex-ledger-card>.ex-actions{margin-top:auto;padding-top:20px;border-top:1px solid var(--ex-line)}
+#travel-expenses .ex-ledger-card .ex-primary{color:var(--ex-accent);background:var(--ex-soft);border-color:transparent;box-shadow:none}
+#travel-expenses .ex-ledger-amount{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#travel-expenses .ex-ledger-amount span{font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-ledger-amount strong{font-size:34px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#travel-expenses .ex-purpose-picker{min-width:0;padding-right:26px;border-right:1px solid var(--ex-line)}
+#travel-expenses .ex-purpose-picker .ex-section-head{align-items:baseline}
+#travel-expenses .ex-purpose-picker .ex-section-head strong{font-size:15px;font-weight:500}
+#travel-expenses .ex-purpose-picker .ex-section-head .ex-muted{font-size:12px}
+#travel-expenses .ex-purpose-categories{display:flex;gap:4px;overflow-x:auto;padding:0 0 12px;margin-bottom:8px;scrollbar-width:thin}
+#travel-expenses .ex-purpose-categories .ex-button{flex-shrink:0;white-space:nowrap;min-height:44px;padding:8px 11px;border:0;background:none;font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-purpose-categories [aria-pressed=true]{color:var(--ex-accent);background:var(--ex-soft)}
+#travel-expenses .ex-purpose-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px}
+#travel-expenses .ex-purpose-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:90px;padding:12px 5px;border-color:transparent;background:var(--ex-hover);line-height:1.4;overflow-wrap:anywhere;font-size:12px}
+#travel-expenses .ex-purpose-icon{display:grid;place-items:center;width:30px;height:30px;color:var(--ex-muted)}
+#travel-expenses .ex-purpose-icon svg{width:25px;height:25px}
+#travel-expenses .ex-purpose-option[aria-pressed=true]{border-color:var(--ex-line-strong);color:var(--ex-accent);background:var(--ex-soft)}
+#travel-expenses .ex-purpose-option[aria-pressed=true] .ex-purpose-icon{color:var(--ex-accent)}
+/* Grouped purpose chips open one inline editor at a time. */
+#travel-expenses #ex-purpose-manager{width:100%;max-width:520px;border:1px solid transparent;border-radius:12px;margin-top:4px}
+#travel-expenses #ex-purpose-manager[open]{border-color:var(--ex-line);background:var(--ex-surface)}
+#travel-expenses #ex-purpose-manager>summary{color:var(--ex-ink);font-size:13px;font-weight:500;min-height:44px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;border-radius:11px}
+#travel-expenses #ex-purpose-manager>summary::-webkit-details-marker{display:none}#travel-expenses #ex-purpose-manager>summary::before{content:none;display:none}@media (hover: hover) and (pointer: fine){
+#travel-expenses #ex-purpose-manager>summary:hover{background:var(--ex-hover)}}
+#travel-expenses #ex-purpose-manager>summary:focus-visible{outline-offset:-3px}
+#travel-expenses .ex-purpose-chevron{font-size:18px;line-height:1;transition:transform var(--motion-control) var(--ease-snappy)}
+#travel-expenses #ex-purpose-manager[open] .ex-purpose-chevron{transform:rotate(180deg)}
+#travel-expenses .ex-purpose-editor{padding:0 12px 12px}
+#travel-expenses .ex-purpose-help{font-size:12px;padding:0 0 10px}
+#travel-expenses #ex-purpose-rows{padding:0}
+#travel-expenses .ex-purpose-manage-group{padding:12px 0;border-top:1px solid var(--ex-line)}
+#travel-expenses .ex-purpose-manage-group h3{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:12px;color:var(--ex-muted);font-weight:500}
+#travel-expenses .ex-purpose-manage-group h3 small{font-size:11px;font-weight:400;opacity:.7}
+#travel-expenses .ex-purpose-manage-items{display:flex;gap:7px;flex-wrap:wrap}
+#travel-expenses .ex-purpose-item{min-width:0;max-width:100%}
+#travel-expenses .ex-purpose-chip{min-height:40px;font-size:14px;padding:8px 12px;gap:12px;background:var(--ex-hover);border-color:transparent;box-shadow:none}
+#travel-expenses .ex-purpose-chip span{overflow-wrap:anywhere;text-align:left}
+#travel-expenses .ex-purpose-chip svg{width:14px;height:14px;color:var(--ex-muted);flex-shrink:0}
+#travel-expenses .ex-purpose-item.is-editing{flex-basis:100%;padding:12px;border:1px solid var(--ex-line-strong);border-radius:10px;background:var(--ex-hover)}
+#travel-expenses .is-editing .ex-purpose-chip{padding:0;min-height:28px;background:none;font-weight:600}
+#travel-expenses .is-editing .ex-purpose-chip svg{color:var(--ex-mark)}
+#travel-expenses .ex-purpose-inline-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;margin-top:10px}
+#travel-expenses .ex-purpose-inline-fields label{font-size:12px;gap:5px}
+#travel-expenses #ex-purpose-rows :is(input,select){height:44px;min-height:44px;line-height:20px;font-size:14px;padding:11px 10px;border-radius:8px}
+#travel-expenses #ex-purpose-rows select{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%236d665d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+#travel-expenses .ex-purpose-inline-actions{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+#travel-expenses .ex-purpose-inline-actions .ex-button{font-size:12px;min-height:40px;padding:8px 10px}
+#travel-expenses .ex-purpose-inline-actions .ex-danger{border-color:transparent;background:none}
+#travel-expenses .ex-purpose-empty{padding:12px 0}
+#travel-expenses .ex-purpose-toolbar{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;border-top:1px solid var(--ex-line);padding-top:12px;margin-top:8px}
+#travel-expenses .ex-purpose-toolbar .ex-button{font-size:13px;padding:8px 12px}
+#travel-expenses .ex-purpose-toolbar [data-action=purpose-add]{justify-self:start;border-color:transparent;background:transparent;padding-inline:4px}
+#travel-expenses #ex-purpose-status:not(:empty){margin:0 12px 12px;font-size:12px}
+@media(max-width:550px){
+ #travel-expenses .ex-purpose-editor{padding:0 10px 10px}
+ #travel-expenses .ex-purpose-chip{min-height:44px}
+ #travel-expenses .ex-purpose-item.is-editing{padding:10px}
+ #travel-expenses #ex-purpose-rows :is(input,select){padding-left:6px;font-size:16px}
+ #travel-expenses #ex-purpose-rows input{padding-right:6px}
+ #travel-expenses #ex-purpose-rows select{padding-right:22px;background-position:right 6px center}
+ #travel-expenses .ex-purpose-toolbar{gap:4px}
+ #travel-expenses .ex-purpose-toolbar .ex-button{padding-inline:10px}
+}
+#travel-expenses .ex-purpose-grid>p{grid-column:1/-1;padding:12px 0}
+@media(min-width:1050px){#travel-expenses .ex-header{flex-wrap:nowrap;gap:18px}#travel-expenses #travel-account{flex-basis:auto;width:460px;flex-shrink:0}}
+@media(max-width:1000px){#travel-expenses .ex-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#travel-expenses .ex-stat:nth-child(2){border-right:0}#travel-expenses .ex-stat:nth-child(-n+2){border-bottom:1px solid var(--ex-line)}#travel-expenses .ex-heading{align-items:flex-start;flex-direction:column;gap:22px}#travel-expenses .ex-stat strong{font-size:30px}}
+@media(max-width:760px){#travel-expenses .ex-entry-layout{grid-template-columns:1fr;gap:24px}#travel-expenses .ex-purpose-picker{border-right:0;padding-right:0;border-bottom:1px solid var(--ex-line);padding-bottom:16px}#travel-expenses .ex-purpose-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#travel-expenses .ex-columns{grid-template-columns:1fr;gap:0}#travel-expenses #ex-dialog[data-mode=entry]{width:min(560px,calc(100% - 20px))}#travel-expenses .ex-ledger-grid{grid-template-columns:1fr}}
+@media(max-width:550px){#travel-expenses .ex-header{padding:16px 20px;gap:10px}#travel-expenses .ex-brand{font-size:12px}#travel-expenses .ex-header>.ex-actions .ex-button{font-size:12px;padding:8px}#travel-expenses .ex-header #travel-account{padding-top:6px}#travel-expenses #travel-account .account-toolbar{justify-content:space-between}#travel-expenses .ex-main{padding:30px 20px}#travel-expenses .ex-heading{margin-bottom:26px}#travel-expenses .ex-heading>.ex-actions{width:100%;gap:6px}#travel-expenses .ex-heading>.ex-actions .ex-button{flex:1;padding:10px 8px;font-size:12px}#travel-expenses .ex-panel{padding:22px 18px;border-radius:14px}#travel-expenses .ex-stats{border-radius:14px}#travel-expenses .ex-stat{padding:20px 16px}#travel-expenses .ex-stat strong{font-size:27px}#travel-expenses .ex-tabs{gap:0;justify-content:space-between}#travel-expenses .ex-tabs .ex-button{font-size:14px;padding-inline:8px}#travel-expenses .ex-entry>summary{gap:10px}#travel-expenses .ex-entry-icon{width:34px;height:38px;border-radius:10px}#travel-expenses .ex-entry-icon svg{width:20px;height:20px}#travel-expenses .ex-entry-copy strong{font-size:14px}#travel-expenses .ex-entry-money{font-size:16px;max-width:40%;overflow-wrap:anywhere}#travel-expenses .ex-entry-detail{padding-left:0}#travel-expenses .ex-category{gap:10px;grid-template-columns:58px minmax(20px,1fr) auto;font-size:12px}#travel-expenses .ex-form-grid{gap:14px 12px}#travel-expenses #ex-dialog{padding:22px 18px;border-radius:18px}#travel-expenses .ex-dialog-footer{bottom:-22px}#travel-expenses .ex-section-head{flex-wrap:wrap}#travel-expenses .ex-transfer{align-items:flex-start}#travel-expenses .ex-person-row{grid-template-columns:60px minmax(0,1fr) auto;gap:7px}#travel-expenses .ex-person-row .ex-button{padding:10px 8px}#travel-expenses .ex-purpose-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#travel-expenses .ex-purpose-option{min-height:80px}#travel-expenses .ex-ledger-card{padding:24px}#travel-expenses .ex-ledger-amount strong{font-size:30px}#travel-expenses .ex-ledger-card h2{font-size:21px}}
+
+
+#travel-expenses .ex-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;}
+#travel-expenses .ex-title-row h1{overflow-wrap:anywhere;min-width:0;}
+#travel-expenses #ex-rename{flex-shrink:0;font-size:14px;}
+
+#ex-dialog:has(.ex-invite-code),#ex-dialog:has(.ex-code-input){max-width:480px;}
+.ex-invite-code{font-size:clamp(32px,8vw,52px);font-weight:650;letter-spacing:.22em;text-align:center;padding:28px 8px;color:var(--ex-accent);font-variant-numeric:tabular-nums;user-select:all;}
+#travel-expenses .ex-code-input{font-size:28px;letter-spacing:.25em;text-align:center;}
+
+.ex-allocation{margin:16px 0}.ex-allocation>summary{cursor:pointer;color:var(--ex-accent);padding:8px 0}.ex-date-total{line-height:1.8;margin:0 0 20px}.ex-allocation th,.ex-allocation td{vertical-align:top}.ex-allocation td:last-child{min-width:180px}
+
+.ex-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+/* Shared controls for the ledger views. */
+.ex-members{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}.ex-member{display:flex;align-items:center;gap:6px;font-size:12px}.ex-member>span,.ex-avatar{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ex-soft);color:var(--ex-accent);font-size:13px}.ex-member-add{border-radius:50%!important;min-width:38px;padding:4px!important}
+.ex-menu{position:relative}.ex-menu>summary{padding:3px 12px;cursor:pointer;font-size:24px;list-style:none}.ex-menu>div{position:absolute;right:0;z-index:var(--z-menu);min-width:160px;display:grid;padding:8px;background:var(--ex-surface);border:1px solid var(--ex-line);border-radius:8px;box-shadow:0 10px 30px var(--ex-shadow)}.ex-menu[hidden]{display:none}
+#travel-expenses .ex-filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+#travel-expenses .ex-filter-chips{display:flex;gap:8px;align-items:center;min-width:0}
+#travel-expenses .ex-filter-scope{display:flex;align-items:center;gap:2px;height:44px;padding:3px;border:1px solid var(--ex-line);border-radius:10px;background:var(--ex-soft)}
+#travel-expenses .ex-filter-scope>.ex-button{height:36px;min-height:36px;padding:6px 12px;border:0;border-radius:7px;background:transparent;color:var(--ex-muted);font-size:13px;font-weight:500;white-space:nowrap;box-shadow:none}@media (hover: hover) and (pointer: fine){
+#travel-expenses .ex-filter-scope>.ex-button:hover{color:var(--ex-ink);background:var(--ex-hover)}}
+#travel-expenses .ex-filter-scope>.ex-button[aria-pressed=true]{color:var(--ex-ink);background:var(--ex-surface);box-shadow:0 1px 3px var(--ex-shadow)}
+#travel-expenses .ex-filter-toggle{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 12px;border:1px solid var(--ex-line);border-radius:10px;background:var(--ex-surface);font-size:13px;font-weight:500;white-space:nowrap}
+#travel-expenses .ex-filter-toggle svg{width:16px;height:16px;flex-shrink:0}
+#travel-expenses .ex-filter-toggle[aria-expanded=true],#travel-expenses .ex-filter-toggle.is-filtered{color:var(--ex-mark);border-color:var(--ex-line-strong);background:var(--ex-soft)}
+#travel-expenses .ex-filter-chevron{font-size:16px}
+#travel-expenses .ex-filter-fields{flex-basis:100%;min-width:0;padding:14px 0 4px;border-top:1px solid var(--ex-line)}
+#travel-expenses .ex-filter-fields[hidden]{display:none}
+#travel-expenses .ex-filter-menu-head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+#travel-expenses .ex-filter-menu-head>.ex-button{border:0;min-height:40px;padding:4px 8px;background:transparent;font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-filter-result{display:flex;align-items:baseline;gap:12px;margin:0;min-width:0}
+#travel-expenses .ex-filter-result strong{font-size:17px;white-space:nowrap;color:var(--ex-ink)}
+#travel-expenses .ex-filter-result span{font-size:12px;color:var(--ex-muted);overflow-wrap:anywhere}
+#travel-expenses .ex-filter-row{display:flex;align-items:flex-start;gap:16px;min-width:0;margin-top:6px}
+#travel-expenses .ex-filter-label{flex:0 0 32px;padding-top:12px;font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-filter-options{display:flex;flex-wrap:wrap;gap:6px;min-width:0;padding:2px}
+#travel-expenses .ex-filter-choice{min-height:40px;padding:8px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ex-muted);font-size:13px;font-weight:500;box-shadow:none;transition:none}@media (hover: hover) and (pointer: fine){
+#travel-expenses .ex-filter-choice:hover{background:var(--ex-soft);color:var(--ex-ink)}}
+#travel-expenses .ex-filter-choice[aria-pressed=true]{background:var(--ex-ink);color:var(--ex-surface);border-color:var(--ex-ink)}
+#travel-expenses #ex-person-filter .ex-filter-choice{border-radius:20px;background:var(--ex-surface);border-color:var(--ex-line)}
+#travel-expenses #ex-person-filter .ex-filter-choice[aria-pressed=true]{background:var(--ex-ink);border-color:var(--ex-ink)}
+#travel-expenses #ex-purpose-filter{border-left:2px solid var(--ex-mark);padding-left:10px}
+#travel-expenses #ex-purpose-filter .ex-filter-choice[aria-pressed=true]{background:var(--ex-soft);color:var(--ex-mark);border-color:var(--ex-mark)}
+.ex-search input{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--ex-line);border-radius:8px;background:var(--ex-surface);font:inherit;color:var(--ex-ink);box-sizing:border-box}.ex-search{display:flex;align-items:center;gap:8px;flex:1;min-width:180px;font-size:12px}
+@media(max-width:768px){
+ #travel-expenses .ex-filter-fields{padding-top:8px}
+ #travel-expenses .ex-filter-result{gap:3px;flex-direction:column}
+ #travel-expenses .ex-filter-result strong{font-size:16px}
+ #travel-expenses .ex-filter-result span{font-size:11px}
+ #travel-expenses .ex-filter-row{gap:8px}
+ #travel-expenses .ex-filter-options{flex:1;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--ex-line) transparent;padding-bottom:5px}
+ #travel-expenses .ex-filter-choice{flex-shrink:0;min-height:44px;white-space:nowrap;padding:9px 12px}
+}
+
+
+.ex-day-group h2{display:flex;justify-content:space-between;gap:14px;font-size:15px!important;line-height:1.6}.ex-day-group h2 small{font-size:13px;font-weight:400;white-space:nowrap}.ex-relation{color:var(--ex-ink)!important}.ex-entry-money{max-width:43%;overflow-wrap:anywhere}.ex-entry-copy{min-width:0}.ex-entry-icon{font-size:21px!important}.ex-transfer small{display:block;color:var(--ex-muted);font-size:12px}.ex-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.ex-advanced{border:1px solid var(--ex-line);border-radius:8px;padding:12px;margin:12px 0}.ex-advanced>summary{cursor:pointer;font-size:13px}.ex-advanced[open]>label{margin-top:12px}.ex-advanced #ex-payers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ex-advanced #ex-payers[hidden]{display:none}#ex-shares{display:flex;flex-wrap:wrap;gap:8px}.ex-share-row{display:flex!important;flex-direction:column;gap:5px;width:auto;max-width:140px;padding:0!important;border:0!important}.ex-avatar-choice{display:flex!important;align-items:center;gap:6px;padding:8px;border:1px solid var(--ex-line);border-radius:8px;cursor:pointer}.ex-avatar-choice:has(input:checked){border-color:var(--ex-line-strong);background:var(--ex-soft)}.ex-share-row>input{width:110px!important}.ex-avatar-choice>input{width:16px!important;height:16px!important;min-height:0!important}
+@media(max-width:768px){
+ .ex-search{width:100%;flex-basis:100%}.ex-entry>summary{gap:8px!important}.ex-entry-money{font-size:16px!important}.ex-entry-money small{font-size:11px!important}.ex-title-row{flex-wrap:nowrap!important}.ex-title-row h1{min-width:0;overflow-wrap:anywhere}.ex-heading>.ex-actions{width:100%}
+}
+/* Quick capture and optional trip tools. */
+.ex-pool{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}.ex-pool small{display:block;color:var(--ex-muted);margin-top:5px}.ex-budget-section{margin:10px 0 22px}.ex-category-budgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.ex-budget span{display:block}.ex-over-budget{color:var(--ex-danger)}.ex-over-budget progress{accent-color:var(--ex-danger)}.ex-quick-layout{display:block!important}.ex-quick{display:grid;gap:18px}.ex-quick-amount{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:end;gap:16px}.ex-quick-amount input{font-size:38px!important;font-weight:650;min-width:0}.ex-more-purposes{margin:16px 0}.ex-more-purposes .ex-purpose-picker{width:auto;position:static}.ex-receipt-image{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain}.ex-entry-money small{max-width:170px;white-space:normal}.ex-note{white-space:pre-wrap;overflow-wrap:anywhere}#ex-dialog input[type=file]{max-width:100%;width:100%;font-size:13px}.ex-entry-fields>.ex-form-grid:empty{display:none}
+@media(max-width:768px){.ex-quick-amount{grid-template-columns:minmax(0,1fr) 90px;gap:8px}.ex-quick-amount input{font-size:32px!important}.ex-share-row{min-width:0}.ex-entry-money{min-width:0;max-width:135px}}
+
+/* Compact utility header below the four primary destinations. */
+#travel-expenses .ex-header{padding-block:12px;gap:12px 20px}#travel-expenses #travel-account .account-toolbar{gap:10px}
+#travel-expenses #travel-account .account-toolbar{gap:8px;align-items:center}
+#travel-expenses #travel-account .account-save-label{display:none}
+#travel-expenses #travel-account .account-save-state,#travel-expenses #travel-account .account-save-state:has([data-state]){display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:9px;background:transparent;max-width:260px}
+#travel-expenses #travel-account #cloud-status{font-size:13px;line-height:20px}
+#travel-expenses #travel-account .account-toolbar :is(#cloud-sync,#account-open,#account-admin){display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:44px;padding:0 14px;border:1px solid var(--ex-line);border-radius:9px;background:var(--ex-surface);color:var(--ex-ink);font-size:13px;line-height:20px;font-weight:500;box-shadow:none}
+#travel-expenses #travel-account .account-toolbar #account-open{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){#travel-expenses #travel-account .account-toolbar :is(#cloud-sync,#account-open,#account-admin):hover{background:var(--ex-hover);border-color:var(--ex-line-strong)}}
+@media(min-width:1050px){#travel-expenses #travel-account{width:auto;max-width:500px;flex-shrink:1;min-width:0}}
+@media(max-width:550px){#travel-expenses .ex-header{padding:12px 20px}#travel-expenses .ex-header #travel-account{padding-top:2px}#travel-expenses #travel-account .account-toolbar{align-items:center}}
+@media(max-width:650px){
+ #travel-expenses #travel-account .account-toolbar{justify-content:flex-start;gap:6px}
+ #travel-expenses #travel-account .account-save-state,#travel-expenses #travel-account .account-save-state:has([data-state]){flex:1 0 100%;max-width:none;min-height:28px;padding:0 2px;border:0}
+ #travel-expenses #travel-account .account-toolbar #account-open{flex:1;max-width:none;min-width:0}
+ #travel-expenses #travel-account .account-toolbar :is(#cloud-sync,#account-open,#account-admin){padding-inline:12px}
+}
+
+/* Bills first. Summary, members and settlement use separate views. */
+#travel-expenses .ex-main{padding:24px 28px 32px}
+#travel-expenses .ex-heading{gap:16px;margin-bottom:12px}
+#travel-expenses[data-ledger-view] .ex-heading{flex-direction:row}
+#travel-expenses .ex-eyebrow{display:none}
+#travel-expenses h1{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
+#travel-expenses #ex-context{margin-top:5px;font-size:12px}
+#travel-expenses #ex-balance{position:static;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;margin:0 0 10px;border:0;background:none}
+#travel-expenses .ex-stream-caption{display:flex;align-items:center;gap:16px;font-size:13px;flex-wrap:wrap}
+#travel-expenses .ex-stream-caption b{font-weight:550;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-stream-caption small{color:var(--ex-muted);font-size:12px}
+#travel-expenses .ex-stream-caption>.ex-button{padding:6px 0;border:0;background:none;color:var(--ex-accent)}
+#travel-expenses .ex-view-actions{display:flex;gap:8px}
+#travel-expenses .ex-view-actions .ex-button{font-size:13px;padding:7px 12px;min-height:38px}
+#travel-expenses .ex-view-actions [aria-pressed=true],#travel-expenses .ex-board-person[aria-pressed=true]{background:var(--ex-accent);border-color:var(--ex-accent);color:var(--ex-on-accent)}
+#travel-expenses :is(.ex-entry-icon,.ex-category-symbol,.ex-purpose-icon){filter:grayscale(1)}
+#travel-expenses .ex-filter-bar{margin:0 0 12px;gap:8px}
+#travel-expenses .ex-search{display:block;min-width:170px;max-width:280px;margin-left:auto}
+#travel-expenses .ex-search input[type=search]{height:44px;min-height:44px;padding:7px 12px;font-size:14px;border-radius:10px}
+#travel-expenses .ex-sr-only,#travel-expenses .ex-date-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#travel-expenses .ex-day-group{padding:0;margin:0 0 14px;border:1px solid var(--ex-line);border-radius:12px;background:var(--ex-surface);overflow:hidden}
+#travel-expenses .ex-day-group h2{margin:0;padding:9px 16px;background:var(--ex-soft);color:var(--ex-muted);font-size:13px!important;align-items:center;line-height:1.5}
+#travel-expenses .ex-day-group h2 small{font-size:12px}
+#travel-expenses .ex-day-group .ex-entry,#travel-expenses .ex-day-group .ex-transfer{margin:0 16px}
+#travel-expenses .ex-entry>summary{padding:11px 0;gap:12px}
+#travel-expenses .ex-entry-icon{width:32px;height:32px;border-radius:9px;font-size:18px!important}
+#travel-expenses .ex-entry-copy strong{font-size:14px;font-weight:550}
+#travel-expenses .ex-entry small{margin-top:3px;line-height:1.45;font-size:12px}
+#travel-expenses .ex-entry-money{font-size:17px;max-width:42%}
+#travel-expenses .ex-entry-detail{padding:0 0 16px 44px;font-size:13px}
+#travel-expenses .ex-entry-detail>.ex-muted{font-size:12px}
+#travel-expenses .ex-transfer{padding:12px 0;gap:12px;align-items:center}
+#travel-expenses .ex-transfer>.ex-button{min-height:36px;padding:7px 10px;font-size:12px}
+#travel-expenses .ex-transfer>span{min-width:0;flex:1}
+#travel-expenses .ex-transfer>strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-more-entries{display:block;margin:12px auto 20px}
+#travel-expenses .ex-trash{padding:12px 16px;font-size:13px}
+#travel-expenses .ex-members{margin:8px 0 14px;gap:8px}
+#travel-expenses .ex-board-person{padding:7px 12px;gap:8px;font-size:13px;min-height:42px}
+#travel-expenses .ex-board-person .ex-avatar{width:25px;height:25px;font-size:11px}
+#travel-expenses .ex-personal-board{max-width:780px;margin:0 auto}
+#travel-expenses .ex-personal-summary{border:1px solid var(--ex-line);border-radius:16px;overflow:hidden;background:var(--ex-surface);margin-bottom:22px}
+#travel-expenses .ex-personal-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px}
+#travel-expenses .ex-personal-top>div:first-child{min-width:0}
+#travel-expenses .ex-personal-amount{display:block;font-size:clamp(28px,4vw,38px);font-weight:550;letter-spacing:-1px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:3px 0}
+#travel-expenses .ex-budget-caption{font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-budget-placeholder{font-size:12px;color:var(--ex-muted);max-width:140px}
+#travel-expenses .ex-budget-ring{width:104px;height:104px;flex-shrink:0;border-radius:50%;background:conic-gradient(var(--ex-mark) 0 var(--progress),var(--ex-track) var(--progress) 360deg);display:grid;place-items:center}
+#travel-expenses .ex-budget-ring>span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:86px;height:86px;border-radius:50%;background:var(--ex-surface)}
+#travel-expenses .ex-budget-ring strong{font-size:23px;font-weight:500;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-budget-ring small{font-size:11px;color:var(--ex-muted)}
+#travel-expenses .ex-budget-ring.ex-over-budget{background:var(--ex-danger)}
+#travel-expenses .ex-personal-footer{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ex-line)}
+#travel-expenses .ex-personal-footer>span{padding:12px 24px;font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-personal-footer strong{display:inline-block;color:var(--ex-ink);font-weight:550;margin-left:8px;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-personal-footer>.ex-button{justify-content:space-between;border:0;border-left:1px solid var(--ex-line);border-radius:0;padding:12px 20px;background:var(--ex-soft);color:var(--ex-accent);font-size:13px;text-align:left}
+#travel-expenses .ex-board-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#travel-expenses .ex-category-card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;text-align:left;padding:14px;gap:10px;min-width:0;border-radius:12px}
+#travel-expenses .ex-category-symbol{display:grid;place-items:center;width:34px;height:34px;background:var(--ex-soft);border-radius:10px;font-size:20px}
+#travel-expenses .ex-category-card small{font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-category-card strong{display:block;font-size:20px;font-weight:500;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-category-percent{font-size:11px;text-align:right;color:var(--ex-muted)}
+#travel-expenses .ex-board-subfilters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#travel-expenses .ex-board-subfilters>.ex-button{min-height:40px;max-width:100%;padding:8px 12px;gap:8px;border-radius:9px;font-size:13px}
+#travel-expenses .ex-board-subfilters>.ex-button>span{min-width:0;overflow-wrap:anywhere;text-align:left}
+#travel-expenses .ex-board-subfilters small{font-size:12px;color:var(--ex-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#travel-expenses .ex-board-subfilters [aria-pressed=true]{background:var(--ex-soft);border-color:var(--ex-line-strong);color:var(--ex-ink)}
+#travel-expenses .ex-board-subtotal{font-size:13px;color:var(--ex-muted);margin-bottom:12px}
+#travel-expenses .ex-board-subtotal strong{color:var(--ex-ink);font-weight:550;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-board-details{border:1px solid var(--ex-line);background:var(--ex-surface);border-radius:12px;padding:0 16px}
+#travel-expenses .ex-personal-board>.ex-footnote{margin:12px 0}
+#travel-expenses .ex-settlement{max-width:880px;margin:0 auto}
+#travel-expenses .ex-settlement-plan{border:1px solid var(--ex-line);border-radius:12px;background:var(--ex-surface);padding:0 16px;margin-top:16px}
+#travel-expenses .ex-settlement-plan .ex-transfer:first-child{border:0}
+#travel-expenses .ex-settlement-members{margin:20px 0}
+#travel-expenses .ex-settlement-members>summary{cursor:pointer;color:var(--ex-accent)}
+@media(max-width:768px){
+ #travel-expenses .ex-main{padding:16px 16px 24px}
+ #travel-expenses .ex-heading{gap:12px;align-items:flex-start;flex-wrap:nowrap}
+ #travel-expenses .ex-heading>.ex-actions{width:auto;flex-shrink:0}
+ #travel-expenses .ex-heading>.ex-actions .ex-button{font-size:13px;padding:8px 12px;min-height:40px}
+ #travel-expenses .ex-heading>div:first-child{min-width:0}
+ #travel-expenses .ex-title-row{gap:4px}
+ #travel-expenses .ex-title-row h1{font-size:23px}
+ #travel-expenses .ex-menu>summary{padding:0 8px}
+ #travel-expenses #ex-balance{gap:6px;margin-bottom:8px}
+ #travel-expenses .ex-stream-caption{gap:8px;flex:1;min-width:130px}
+ #travel-expenses .ex-stream-caption>small{display:none}
+ #travel-expenses .ex-view-actions{gap:5px}
+ #travel-expenses .ex-view-actions .ex-button{padding:7px 9px;font-size:12px;min-height:40px}
+ #travel-expenses .ex-search{max-width:none;min-width:0;flex:1;flex-basis:100%;margin:0}
+ #travel-expenses .ex-search input{font-size:16px}
+ #travel-expenses .ex-filter-chips{width:100%}
+ #travel-expenses .ex-filter-scope{flex:1;min-width:0}
+ #travel-expenses .ex-filter-scope>.ex-button{flex:1;padding-inline:8px}
+ #travel-expenses .ex-filter-toggle{padding-inline:10px}
+ #travel-expenses .ex-entry-icon{display:none}
+ #travel-expenses .ex-entry-detail{padding-left:0}
+ #travel-expenses .ex-entry-copy strong{font-size:14px}
+ #travel-expenses .ex-entry-copy small{font-size:11px}
+ #travel-expenses .ex-day-group h2{padding:8px 12px}
+ #travel-expenses .ex-day-group .ex-entry,#travel-expenses .ex-day-group .ex-transfer{margin:0 12px}
+ #travel-expenses .ex-personal-top{padding:18px 16px;gap:12px}
+ #travel-expenses .ex-budget-ring{width:82px;height:82px}
+ #travel-expenses .ex-budget-ring>span{width:68px;height:68px}
+ #travel-expenses .ex-budget-ring strong{font-size:20px}
+ #travel-expenses .ex-personal-footer>span,#travel-expenses .ex-personal-footer>.ex-button{padding:12px 14px}
+ #travel-expenses .ex-personal-footer strong{display:block;margin:3px 0 0;font-size:16px}
+ #travel-expenses .ex-category-card{padding:12px;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ #travel-expenses .ex-category-symbol{display:none}
+ #travel-expenses .ex-category-card strong{font-size:18px}
+ #travel-expenses .ex-board-categories{gap:8px}
+ #travel-expenses .ex-board-person{padding:7px 9px;font-size:12px}
+ #travel-expenses .ex-board-person .ex-avatar{display:none}
+ #travel-expenses .ex-section-head{gap:8px}
+ #travel-expenses .ex-section-head h2{font-size:17px}
+ #travel-expenses .ex-settlement .ex-section-head{flex-wrap:wrap}
+ #travel-expenses .ex-settlement .ex-transfer{flex-wrap:wrap}
+ #travel-expenses .ex-settlement .ex-transfer>span{flex-basis:45%}
+}
+
+/* Entry purpose shortcuts and one coherent occurrence-date control. */
+#travel-expenses .ex-quick-layout .ex-purpose-picker{border:0;border-top:1px solid var(--ex-line);border-bottom:1px solid var(--ex-line);padding:12px 0;margin:2px 0 4px}
+#travel-expenses .ex-purpose-picker .ex-section-head{margin-bottom:8px}
+#travel-expenses .ex-purpose-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#travel-expenses .ex-purpose-option{min-height:78px;padding:9px 5px;gap:5px;font-size:13px}
+#travel-expenses .ex-purpose-icon{width:34px;height:34px;font-size:30px;color:var(--ex-ink)}
+#travel-expenses .ex-purpose-icon svg{width:32px;height:32px}
+#travel-expenses .ex-purpose-more{width:100%;min-height:36px;padding:6px;font-size:12px;border:0;background:none;color:var(--ex-muted)}
+#travel-expenses .ex-expense-dates{border:1px solid var(--ex-line);border-radius:14px;padding:16px;min-width:0}
+#travel-expenses .ex-expense-dates .ex-section-head{margin-bottom:12px;gap:6px}
+#travel-expenses .ex-expense-dates .ex-section-head strong{font-size:15px;font-weight:600}
+#travel-expenses .ex-date-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#travel-expenses .ex-date-mode{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--ex-soft)}
+#travel-expenses .ex-date-mode .ex-button{min-height:38px;padding:6px 14px;border-color:transparent;background:none}
+#travel-expenses .ex-date-mode .ex-button[aria-pressed=true]{background:var(--ex-accent);color:var(--ex-on-accent)}
+#travel-expenses .ex-date-values{display:flex;gap:8px;align-items:center;min-width:0;flex:1}
+#travel-expenses .ex-date-value{font-variant-numeric:tabular-nums;white-space:nowrap;flex:1;min-width:0;justify-content:center;padding:10px 8px}
+#travel-expenses #ex-date-end-label{display:flex;flex:1;min-width:0}
+#travel-expenses .ex-date-value[aria-expanded=true]{border-color:var(--ex-mark);background:var(--ex-hover)}
+#travel-expenses .ex-date-note{font-size:12px;margin-top:12px}
+#travel-expenses .ex-calendar{width:min(100%,380px);margin:14px 0 0;padding:12px;border:1px solid var(--ex-line);border-radius:14px;background:var(--ex-surface);box-shadow:0 6px 18px var(--ex-shadow)}
+#travel-expenses .ex-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#travel-expenses .ex-calendar-head>div{display:flex;gap:4px;min-width:0}
+#travel-expenses .ex-calendar-head select{width:auto;min-width:0;padding:8px 6px;font-weight:600;border:0;background:var(--ex-hover);min-height:40px}
+#travel-expenses .ex-calendar-head>.ex-button{min-width:40px;min-height:40px;padding:2px 10px;font-size:25px;background:none;border:0}
+#travel-expenses .ex-calendar-hint{font-size:12px;color:var(--ex-muted);margin:12px 0 8px}
+#travel-expenses .ex-calendar-week,#travel-expenses .ex-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+#travel-expenses .ex-calendar-week{font-size:12px;color:var(--ex-muted);padding-block:8px}
+#travel-expenses .ex-calendar-days>.ex-button{padding:0;min-height:40px;min-width:0;border:1px solid transparent;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums}
+#travel-expenses .ex-calendar-days>.ex-in-range{background:var(--ex-soft)}
+#travel-expenses .ex-calendar-days>[aria-current=date]{border-color:var(--ex-mark)}
+#travel-expenses .ex-calendar-days>.ex-selected-date{background:var(--ex-accent);color:var(--ex-on-accent)}
+#travel-expenses .ex-calendar-days>button:disabled{opacity:.3}
+#travel-expenses .ex-calendar-footer{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--ex-line)}
+#travel-expenses .ex-calendar-footer .ex-button{padding:6px 10px;font-size:12px;min-height:38px;background:var(--ex-hover);border:0}
+#travel-expenses .ex-calendar-footer .ex-button:last-child{margin-left:auto}
+@media(max-width:550px){
+ #travel-expenses .ex-purpose-categories{padding-bottom:6px;margin-bottom:6px}
+ #travel-expenses .ex-purpose-option{min-height:76px}
+ #travel-expenses .ex-expense-dates{padding:12px}
+ #travel-expenses .ex-date-controls{gap:10px}
+ #travel-expenses .ex-date-values{flex-basis:100%;gap:5px}
+ #travel-expenses .ex-date-value{font-size:13px;padding-inline:4px}
+ #travel-expenses .ex-calendar{padding:8px}
+ #travel-expenses .ex-calendar-days{gap:2px}
+}
+
+#travel-expenses .ex-entry-layout,#travel-expenses .ex-quick{min-width:0}
+#travel-expenses #ex-form-content,#travel-expenses .ex-entry-fields,#travel-expenses .ex-quick{grid-template-columns:minmax(0,1fr)}
+
+#travel-expenses .ex-calendar{scroll-margin-top:12px;scroll-margin-bottom:110px}
+body[data-expenses-demo] #travel-expenses :is([data-action=share],[data-action=join-ledger]){display:none}
+#travel-expenses .ex-demo-badge{padding:8px 12px;border-radius:8px;background:var(--ex-soft);color:var(--ex-muted);font-size:12px}
+
+/* Show the result, without a second amount heading or implementation notes. */
+#travel-expenses .ex-converted{font-size:13px;font-weight:400;line-height:1.4;margin:-10px 0 0;font-variant-numeric:tabular-nums}
+#travel-expenses #ex-entry-more{margin-top:16px}
+#travel-expenses #ex-entry-more .ex-inset{margin:14px 0 0}
+
+/* Team board uses the same totals as settlement; member cards open personal detail. */
+#travel-expenses .ex-team-board{max-width:880px;margin:0 auto}
+#travel-expenses .ex-team-board>.ex-footnote{margin:-8px 0 24px}
+#travel-expenses .ex-team-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+#travel-expenses .ex-team-member{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left;padding:18px;border-radius:14px;gap:14px;background:var(--ex-surface);white-space:normal}
+#travel-expenses .ex-team-member-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#travel-expenses .ex-team-member-head>strong{font-size:16px;font-weight:550;overflow-wrap:anywhere;min-width:0}
+#travel-expenses .ex-team-member-head>.ex-muted{font-size:11px;flex-shrink:0}
+#travel-expenses .ex-team-member-money{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;color:var(--ex-muted)}
+#travel-expenses .ex-team-member-money strong{display:block;margin-top:5px;font-size:21px;font-weight:500;color:var(--ex-ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#travel-expenses .ex-team-member-money .ex-over-budget strong{color:var(--ex-danger)}
+#travel-expenses .ex-team-member-budget{display:grid;gap:8px}
+#travel-expenses .ex-team-budget-track{height:5px;overflow:hidden;border-radius:5px;background:var(--ex-soft)}
+#travel-expenses .ex-team-budget-track>span{display:block;height:100%;border-radius:inherit;background:var(--ex-mark)}
+#travel-expenses .ex-team-budget-track.ex-over-budget>span{background:var(--ex-danger)}
+#travel-expenses .ex-team-budget-caption{color:var(--ex-muted);font-size:12px;font-variant-numeric:tabular-nums}
+
+/* Shared readability and touch targets, without changing ledger calculations. */
+#travel-expenses .ex-entry-copy strong{font-size:16px;font-weight:600}
+#travel-expenses .ex-entry-copy small,#travel-expenses .ex-entry-copy .ex-muted{font-size:13px;line-height:1.6}
+#travel-expenses .ex-entry-money small{font-size:12px!important;line-height:1.6}
+#travel-expenses :is(.ex-view-actions,.ex-board-people,.ex-board-subfilters) .ex-button,
+#travel-expenses :is(.ex-purpose-more,.ex-purpose-chip,.ex-board-person){min-height:44px;font-size:14px}
+#travel-expenses .ex-view-actions{flex-wrap:wrap}
+#travel-expenses .ex-purpose-categories .ex-button{font-size:14px}
+#travel-expenses .ex-purpose-option{position:relative;font-size:14px}
+#travel-expenses .ex-purpose-option[aria-pressed=true]{background:light-dark(#f5eadc,#453014);border-color:light-dark(#9b5034,#cc8368);font-weight:600}
+#travel-expenses .ex-purpose-option[aria-pressed=true]::after{content:'✓';position:absolute;right:7px;top:3px;color:light-dark(#884729,#d69678);font-size:13px}
+#travel-expenses .ex-purpose-picker .ex-section-head strong{font-size:16px;font-weight:600}
+#travel-expenses #ex-purpose-manager>summary{font-size:14px}
+#travel-expenses .ex-menu>summary{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:10px}
+#travel-expenses .ex-advanced>summary{min-height:44px;align-content:center;font-size:14px}
+#travel-expenses .ex-dialog-head .ex-button{font-size:14px}
+#travel-expenses #ex-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-color:var(--ex-line-strong)}
+@media(max-width:768px){
+ #travel-expenses #ex-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+ #travel-expenses .ex-heading>.ex-actions .ex-button,#travel-expenses .ex-view-actions .ex-button{min-height:44px;font-size:14px}
+ #travel-expenses .ex-filter-scope{height:52px}.ex-filter-scope>.ex-button{height:44px!important;min-height:44px!important}
+ #travel-expenses .ex-filter-toggle{height:52px;font-size:14px}
+ #travel-expenses .ex-filter-result span{font-size:13px}
+ #travel-expenses .ex-day-group h2{flex-wrap:wrap;gap:2px 12px}
+ #travel-expenses .ex-day-group h2 small{margin-left:auto}
+ #travel-expenses #ex-dialog[data-mode=entry]{width:calc(100% - 16px);max-width:560px;max-height:calc(100dvh - 16px);padding:20px 16px}
+ #travel-expenses .ex-dialog-footer{bottom:-20px;padding-bottom:12px}
+}
+@media(max-width:380px){
+ #travel-expenses .ex-calendar-head{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #travel-expenses .ex-calendar-head>div{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1.2fr 1fr;gap:6px}
+ #travel-expenses .ex-calendar-head select{width:100%;padding-inline:6px}
+ #travel-expenses .ex-calendar-head>.ex-button{min-height:44px;justify-self:start}
+ #travel-expenses .ex-calendar-head>.ex-button:last-child{justify-self:end}
+}
+#travel-expenses .ex-view-actions{flex-wrap:wrap}
+@media(max-width:768px){
+ #travel-expenses .ex-view-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+ #travel-expenses .ex-team-members{grid-template-columns:1fr;gap:10px}
+ #travel-expenses .ex-team-member{padding:16px}
+}
+
+/* === Final 375px ledger & quick-entry sheet polish === */
+#travel-expenses .ex-title-row h1 {
+  text-wrap: balance;
+}
+#travel-expenses .ex-dialog-head .ex-button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: light-dark(var(--ex-soft), rgb(255 255 255 / 0.08));
+  color: light-dark(var(--ex-ink), var(--ink));
+}
+@media (max-width: 640px) {
+  #travel-expenses .ex-header {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  #travel-expenses .ex-main {
+    padding: 12px 16px 36px;
+  }
+  #travel-expenses .ex-heading {
+    margin-bottom: 10px;
+    gap: 10px;
+    align-items: center;
+  }
+  #travel-expenses .ex-title-row h1 {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  #travel-expenses .ex-heading > .ex-actions .ex-button {
+    padding: 6px 11px;
+    min-height: 44px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  #travel-expenses .ex-view-actions {
+    margin-top: 4px;
+    gap: 6px;
+  }
+  #travel-expenses .ex-view-actions .ex-button {
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  #travel-expenses .ex-filter-bar {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  #travel-expenses .ex-filter-toggle {
+    height: 44px;
+    font-size: 13px;
+  }
+  #travel-expenses .ex-search input {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  #travel-expenses #ex-dialog[data-mode=entry] {
+    padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+  }
+  #travel-expenses .ex-dialog-head {
+    margin-bottom: 12px;
+  }
+  #travel-expenses .ex-dialog-head h2 {
+    font-size: 19px;
+  }
+  #travel-expenses .ex-quick {
+    gap: 12px;
+  }
+  #travel-expenses .ex-quick-amount input {
+    font-size: 28px !important;
+  }
+  #travel-expenses .ex-purpose-grid {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  #travel-expenses .ex-purpose-option {
+    min-height: 54px;
+    padding: 6px 4px;
+    gap: 3px;
+    font-size: 12px;
+    border-radius: 12px;
+  }
+  #travel-expenses .ex-purpose-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+  }
+  #travel-expenses .ex-purpose-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  #travel-expenses .ex-purpose-more {
+    min-height: 44px;
+    padding: 4px;
+    font-size: 12px;
+  }
+}
+
+#travel-expenses :is(.ex-dialog-head,.ex-dialog-footer):has(>.tr-confirm) {flex-wrap:wrap}
+#travel-expenses :is(.ex-dialog-head,.ex-dialog-footer)>.tr-confirm {flex:1 0 100%;min-width:0;box-sizing:border-box;order:1}
+#travel-expenses .tr-confirm button {min-height:44px}

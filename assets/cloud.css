@@ -1,0 +1,72 @@
+:root{--travel-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;}
+body{margin:0;background:light-dark(#f8f8f5,#26261b);font-family:var(--travel-font);color:var(--travel-ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+#travel-directions{max-width:1240px;margin:auto;border-radius:0}
+#travel-account{max-width:1240px;margin:auto;padding:16px 32px;color:var(--travel-ink);font-family:var(--travel-font);font-size:14px;line-height:1.6}
+#travel-account *{box-sizing:border-box}
+#travel-account [hidden]{display:none!important}
+#travel-account .account-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+#travel-account button,#travel-account #account-dialog input{font:inherit;border:1px solid var(--travel-line);background:light-dark(#fff,#15191e);color:var(--travel-ink);border-radius:10px;padding:10px 15px;min-height:44px}
+#travel-account button{cursor:pointer;font-weight:500;transition:none}@media (hover: hover) and (pointer: fine){
+#travel-account button:hover{background:light-dark(#f3f3f7,#1b1b29);border-color:light-dark(#b2b6ce,#3d4361)}}
+#travel-account button:disabled{opacity:.55;cursor:wait}
+#travel-account :is(button,input,a):focus-visible{outline:3px solid light-dark(#a8b1e7,#1f2b72);outline-offset:3px}
+#travel-account #cloud-status{color:var(--travel-muted);font-size:12px;max-width:260px}
+#travel-account #cloud-status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:light-dark(#9699a5,#5a6c7f);margin-right:7px;vertical-align:2px}
+#travel-account #cloud-status[data-state=synced]:before{background:light-dark(#45866f,#7cbca5)}
+#travel-account #cloud-status[data-state=pending]:before{background:light-dark(#bc914b,#bb904a)}
+#travel-account #cloud-status[data-state=error]:before{background:light-dark(#bf635e,#ad4a45)}
+#travel-account #cloud-sync{padding:8px 10px;border:0;background:transparent;color:var(--travel-accent)}
+#travel-account #account-open{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:24px;padding-inline:20px}
+#travel-account #guest-import{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 20px;background:light-dark(#eeeff7,#171a31);border-radius:12px;margin-top:14px;font-size:14px}
+#travel-account #guest-import strong,#travel-account #guest-import small{display:block}
+#travel-account #guest-import strong{font-weight:500}
+#travel-account #guest-import small{color:var(--travel-muted);font-size:12px;margin-top:3px}
+#travel-account #guest-import button{flex-shrink:0;background:transparent;border-color:light-dark(#c5c9df,#2d3352);color:var(--travel-accent)}
+#travel-account #account-dialog{width:min(460px,calc(100% - 28px));max-height:90dvh;margin:auto;padding:28px 32px;border:1px solid light-dark(#fff,#15191e);border-radius:22px;background:light-dark(#fff,#15191e);color:var(--travel-ink);box-shadow:0 32px 100px #20233833;overflow-y:auto}
+#travel-account #account-dialog::backdrop{background:light-dark(#1e223957,#bec2dd57);backdrop-filter:blur(6px)}
+#travel-account .account-dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+#travel-account .account-brand{font-size:12px;letter-spacing:.12em;color:var(--travel-accent);text-decoration:none;font-weight:600}
+#travel-account #account-cancel{font-size:25px;font-weight:300;width:44px;line-height:1;padding:0;border:0;background:light-dark(#f5f5f7,#1c2127);border-radius:50%}
+#travel-account .account-heading{margin:0 0 24px}
+#travel-account .account-eyebrow{font-size:12px;color:var(--travel-accent);letter-spacing:.12em}
+#travel-account #account-dialog h2{font-size:27px;letter-spacing:-.04em;font-weight:600;line-height:1.35;margin:10px 0 12px}
+#travel-account #account-dialog p{font-size:14px;color:var(--travel-muted);margin:8px 0 16px}
+#travel-account #account-form{margin:0}
+#travel-account .account-mode-tabs{display:flex;padding:4px;background:light-dark(#f3f3f6,#1d2228);border-radius:12px;gap:4px;margin-bottom:24px}
+#travel-account .account-mode-tabs button{flex:1;border:0;background:transparent}
+#travel-account .account-mode-tabs button[aria-pressed=true]{color:var(--travel-accent);background:white;box-shadow:0 2px 6px #2023380a}
+#travel-account #account-dialog label{display:block;font-size:14px;font-weight:500;margin:16px 0 8px}
+#travel-account #account-dialog input{min-width:0;width:100%;height:48px;background:light-dark(#fafafa,#191e23);font-size:16px}
+#travel-account #account-dialog .account-field-hint{display:block;font-size:12px;line-height:1.6;font-weight:400;color:var(--travel-muted);margin:7px 0 0}
+#travel-account .account-password-field{position:relative}
+#travel-account #account-dialog .account-password-field input{padding-right:65px}
+#travel-account #account-show-password{position:absolute;right:3px;top:2px;border:0;background:transparent;font-size:12px;color:var(--travel-accent)}
+#travel-account #account-dialog #account-error{color:light-dark(#a13e38,#c96963);margin:12px 0;font-size:14px}
+#travel-account #account-dialog #account-error:empty{display:none}
+#travel-account #account-submit,#travel-account #recovery-done{width:100%;background:var(--travel-accent);border-color:var(--travel-accent);color:light-dark(#fff,#15191e);min-height:48px;margin-top:22px}@media (hover: hover) and (pointer: fine){
+#travel-account #account-submit:hover,#travel-account #recovery-done:hover{background:light-dark(#414975,#8b93bf)}}
+#travel-account #account-recover{display:block;border:0;background:transparent;color:var(--travel-accent);font-size:14px;margin:6px auto}
+#travel-account #account-dialog .account-private-note{font-size:12px;text-align:center;margin:18px 0 0;line-height:1.7}
+#travel-account #account-session{margin-bottom:20px}
+#travel-account #account-session-name{display:block;color:var(--travel-accent);padding:16px 0;overflow-wrap:anywhere}
+#travel-account #account-switch{margin-right:8px;margin-bottom:8px}
+#travel-account #account-logout{color:light-dark(#a13e38,#c96963)}
+#travel-account #recovery-code{display:block;padding:20px;background:light-dark(#f0f1f8,#161930);border-radius:12px;margin:22px 0 14px;color:light-dark(#414975,#8b93bf);font-size:17px;letter-spacing:.05em;line-height:1.8;overflow-wrap:anywhere;user-select:all}
+#travel-account #recovery-copy{width:100%}
+#travel-account #account-dialog #recovery-copy-status{font-size:12px}
+@media(max-width:650px){#travel-account{padding:12px 18px}#travel-account .account-toolbar{gap:6px}#travel-account #cloud-status{max-width:160px;font-size:12px}#travel-account #account-open{padding-inline:14px;max-width:160px}#travel-account #guest-import{align-items:flex-start;flex-direction:column;gap:10px;padding:14px}#travel-account #account-dialog{padding:20px 24px}#travel-account #account-dialog h2{font-size:25px}}
+
+#travel-account #account-admin{color:var(--travel-accent);font-size:14px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;padding:8px 12px;border:1px solid var(--travel-line);border-radius:10px}
+
+#travel-account .account-toolbar{flex-wrap:wrap}
+
+/* Keep save state and the account action visually distinct and readable. */
+#travel-account .account-save-state{min-width:0;max-width:290px;padding:8px 12px;border:1px solid light-dark(#dedee8,#28283a);border-radius:10px;background:light-dark(#f0f0f6,#1b1b2d);display:grid;gap:2px;text-align:left}
+#travel-account .account-save-label{font-size:11px;line-height:1.35;color:light-dark(#646779,#8294a6);font-weight:600}
+#travel-account #cloud-status{display:block;font-size:13px;line-height:1.5;color:light-dark(#3f4357,#a6aabf);overflow-wrap:anywhere;max-width:none}
+#travel-account #cloud-status:before{width:7px;height:7px;vertical-align:1px;background:light-dark(#686c83,#7b8ea2)}
+#travel-account .account-save-state:has([data-state=synced]){background:light-dark(#edf5f0,#1b3023);border-color:light-dark(#c9dfd1,#2e4e3a)}
+#travel-account .account-save-state:has([data-state=error]){background:light-dark(#fff1ec,#3a1609);border-color:light-dark(#e8cbbf,#5c3221)}
+#travel-account #account-open{background:light-dark(#48466f,#9391ba);border-color:light-dark(#48466f,#9391ba);color:white;border-radius:10px;font-weight:600;flex-shrink:0;padding-inline:16px}@media (hover: hover) and (pointer: fine){
+#travel-account #account-open:hover{background:light-dark(#363454,#aaa8c9);border-color:light-dark(#363454,#aaa8c9)}}
+@media(max-width:650px){#travel-account .account-save-state{flex:1;max-width:none;padding:7px 9px}#travel-account #cloud-status{max-width:none;font-size:12px}#travel-account .account-toolbar{gap:10px}#travel-account #account-open{max-width:145px;padding-inline:12px;font-size:13px}}

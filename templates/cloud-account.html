@@ -1,0 +1,28 @@
+<section id="travel-account" aria-label="旅行账号与同步">
+  <div class="account-toolbar">
+    <span id="account-name" hidden>本机旅行</span>
+    <div class="account-save-state"><span class="account-save-label">保存与同步</span><span id="cloud-status" role="status" aria-live="polite">正在连接…</span></div>
+    <button id="cloud-sync" type="button" hidden aria-label="重试同步账本">重试同步</button>
+    <button id="account-open" type="button">登录 / 注册</button>
+    <a id="account-admin" href="/admin/" hidden>管理台 ↗</a>
+  </div>
+  <div id="guest-import" hidden><span><strong>本机还有旅行账本</strong><small>带入后，就能在这个账号的其他设备上继续记账。</small></span><button id="guest-import-button" type="button">带入当前账号</button></div>
+  <dialog id="account-dialog" aria-label="旅行站账号">
+    <div class="account-dialog-top"><a href="/" class="account-brand">↗ TRAVEL ROUTES</a><button id="account-cancel" type="button" aria-label="关闭账号窗口">×</button></div>
+    <div id="account-session" hidden><h2>账号与同步</h2><p>旅行与账本会在这个账号下自动同步。</p><span id="account-session-name"></span><button id="account-switch" type="button">重新登录 / 切换账号</button><button id="account-logout" type="button" hidden>退出账号</button></div>
+    <form id="account-form" hidden novalidate>
+      <div class="account-heading"><span class="account-eyebrow">旅程随身，账本随行</span><h2 id="account-heading">欢迎回来</h2><p id="account-description">登录后，在不同设备上接着记录。</p></div>
+      <div class="account-mode-tabs" role="group" aria-label="选择登录或注册"><button id="account-login-mode" type="button" aria-pressed="true">登录</button><button id="account-register" type="button" aria-pressed="false">注册</button></div>
+      <label for="account-username">账号名</label><input id="account-username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" placeholder="你的旅行账号" aria-describedby="account-username-hint" required>
+      <p class="account-field-hint" id="account-username-hint">4–40 位英文字母、数字、下划线或短横线，首位为字母或数字</p>
+      <label for="account-password" id="account-password-label">密码</label>
+      <div class="account-password-field"><input id="account-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="输入密码" aria-describedby="account-password-hint" required><button id="account-show-password" type="button" aria-pressed="false" aria-label="显示密码">显示</button></div>
+      <p class="account-field-hint" id="account-password-hint">密码至少 6 位，支持数字、字母和符号。</p>
+      <label id="recovery-field" hidden>恢复码 / 临时重置码<input id="account-recovery" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="粘贴恢复码或管理员提供的重置码"><span class="account-field-hint">填写注册时保存的恢复码；如果也丢失了，请联系旅行站管理员核实身份并获取临时重置码。临时码 30 分钟有效、仅可使用一次。</span></label>
+      <p id="account-error" role="alert"></p><button id="account-submit" type="submit">登录</button>
+      <button id="account-recover" type="button" class="account-text-button">忘记密码？</button>
+      <p class="account-private-note">这是旅行站的独立账号。退出后需重新登录才能访问。</p>
+    </form>
+    <div id="recovery-result" hidden><span class="account-eyebrow">账号已准备好</span><h2>收好你的恢复码</h2><p>忘记密码时，用恢复码找回账号。请复制到你自己的安全位置；重置密码后会生成新的恢复码。</p><code id="recovery-code"></code><button id="recovery-copy" type="button">复制恢复码</button><p id="recovery-copy-status" role="status"></p><button id="recovery-done" type="button">我已保存，开始记账</button></div>
+  </dialog>
+</section>

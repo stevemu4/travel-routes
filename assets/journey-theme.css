@@ -1,0 +1,115 @@
+/* Shared warm glass. Loaded last on the four journey sections, not the admin.
+   Keep map route colors and warning/success states semantic. */
+:root {
+  --journey-blur:18px;
+}
+html{background:var(--paper)}
+body,body.kit-page,body[data-expenses-page=standalone]{background:var(--journey-background);background-attachment:scroll;color:var(--ink)}
+
+/* One material and selection treatment, including the ledger's scoped nav. */
+#journey-nav,body[data-expenses-page=standalone] #journey-nav {
+  background:linear-gradient(115deg,light-dark(#fffefaDC,#302808DC),light-dark(#f7f3e8cc,#392f14cc) 58%,light-dark(#fffdfaDE,#302008DE));
+  border-color:light-dark(#d8d0c2b3,#534835b3);box-shadow:var(--journey-rim),0 4px 20px #49372305;
+  -webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);
+}
+#journey-nav a,body[data-expenses-page=standalone] #journey-nav a{color:var(--muted);transition:none}
+#journey-nav a small,body[data-expenses-page=standalone] #journey-nav a small{color:var(--muted)}@media (hover: hover) and (pointer: fine){
+#journey-nav a:hover,body[data-expenses-page=standalone] #journey-nav a:hover{background:light-dark(#fffdf9b3,#302308b3);color:var(--ink)}}
+#journey-nav a[aria-current=page],body[data-expenses-page=standalone] #journey-nav a[aria-current=page]{
+  color:var(--surface);background:var(--ink);
+  border-color:var(--ink);box-shadow:0 3px 10px #49372312;
+}
+#journey-nav a[aria-current=page] small,body[data-expenses-page=standalone] #journey-nav a[aria-current=page] small{color:light-dark(#f0e8db,#43341c)}
+
+/* Glass belongs to surfaces, not each line of content. */
+.trip-header,.mobilebar,.browse-tabs,.place-browser[open]>summary {
+  background:var(--journey-glass);border-color:var(--line);box-shadow:var(--journey-rim);
+  -webkit-backdrop-filter:blur(var(--journey-blur));backdrop-filter:blur(var(--journey-blur));
+}
+#side{background:transparent;scrollbar-color:light-dark(#c4b9a9,#675a47) transparent}
+.today-card,.daily-condition,.day-timeline,.place-browser:not([open]),.place-card,.map-note,
+.kit-sync,.kit-form,.kit-cards li,
+#travel-expenses .ex-personal-summary,#travel-expenses .ex-team-member,#travel-expenses .ex-ledger-card {
+  background:var(--journey-glass);border-color:light-dark(#dcd4c7,#4f4431);box-shadow:var(--journey-shadow);
+  -webkit-backdrop-filter:blur(var(--journey-blur)) saturate(1.12);backdrop-filter:blur(var(--journey-blur)) saturate(1.12);
+}
+.today-card{border-left-color:var(--warm)}
+.today-eyebrow,.kit-eyebrow{color:light-dark(#9b5034,#cc8368)}
+.today-card a{color:light-dark(#9b5034,#cc8368);text-underline-offset:3px}
+.dayrow{border-color:var(--line)}@media (hover: hover) and (pointer: fine){
+.dayrow:hover{background:light-dark(#eee9e070,#3b322170)}}
+.dayrow.on{background:var(--journey-glass);border-color:light-dark(#dcd4c7,#4f4431);box-shadow:var(--journey-rim)}
+.stop,.tl-row,.aurora-nights li{border-color:var(--line)}
+.stop-index{color:light-dark(#8b8174,#71859a)}
+#allbtn,.view-switch,.kit-tabs{background:var(--accent-soft);border-color:var(--line);color:var(--ink)}
+.view-button.on,.kit-tabs button[aria-pressed=true]{background:var(--ink);color:var(--surface);box-shadow:0 2px 6px #49372312;font-weight:600}
+.share-button{border-color:light-dark(#d6cdbf,#554937);color:var(--ink)}
+.daychip,#overviewchip,.category-filters button{background:var(--surface);border-color:var(--control-line);color:var(--ink)}
+.daychip.on,#overviewchip[aria-pressed=true],.category-filters button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--surface)}
+.weather-visit-day,.private-note{background:light-dark(#f3eee5,#392e1a);border-color:light-dark(#d6cdbf,#554937)}
+.kit-item.is-done label span,.tl-row.is-skipped .tl-name,.tl-row.is-skipped .tl-time{color:light-dark(#8b8174,#71859a)}
+.kit-form input,.kit-form select,.kit-form textarea,.kit-route select,.kit-inline select{background:light-dark(#fffdf9e8,#302308e8);border-color:var(--line)}
+.kit-button,.kit-form button,.kit-row-actions button,.kit-filters button{background:light-dark(#fffdf9c9,#302308c9)}
+.kit-filters button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink)}
+#map,#map.basemap-failed{background:light-dark(#eae6de,#3b3426)}
+
+/* Opaque forms and dialogs protect contrast over complex content. */
+#travel-account .account-dialog,#offline-info{background:var(--surface);color:var(--ink);border-color:var(--line)}
+/* Controls have a clear edge; reading surfaces keep the quieter glass treatment. */
+:is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.daychip:focus-visible,#overviewchip:focus-visible{outline-offset:-4px}
+@media(hover:hover) and (pointer:fine){@media (hover: hover) and (pointer: fine){
+ .daychip:not(.on):hover,#overviewchip[aria-pressed=false]:hover{border-color:var(--ink);background:var(--accent-soft)}}
+}
+.trip-page-actions #save-offline{font-size:13px;min-height:44px;border:1px solid var(--control-line);border-radius:10px;padding:8px 12px;background:var(--surface)}
+.trip-page-actions .share-button{min-height:44px;border-radius:10px;font-size:14px;border-color:var(--control-line)}
+.today-card,.day-timeline{font-size:14px}
+.daily-condition h3,.tl-head h3{font-size:16px}
+.condition-link,.daily-condition #aurora-headline,.tl-time,.tl-name small,.tl-head span,.route-context>span{font-size:13px}
+.tl-note,.today-card p,.weather-body p,.route-editor p{font-size:13px;line-height:1.75}
+.today-actions button,.stop-tool-row a,.stop-tool-row button,.tl-start button,.tl-row button,.tl-apply{min-height:44px;font-size:13px;border-radius:10px;border-color:var(--control-line)}
+.tl-start label{font-size:13px}.tl-start input{height:44px;font-size:16px;border-radius:10px;border-color:var(--control-line)}
+.route-edit-launch button{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.route-editor label{font-size:13px}.route-editor :is(input:not([type=checkbox]),select,textarea){border-color:var(--control-line)}
+.re-stop-head button:not(:first-child){min-width:44px}
+.kit-main{font-size:16px}.kit-main h2{font-size:18px}.kit-lead{font-size:14px;line-height:1.8}
+.kit-back,.kit-button,.kit-form button,.kit-row-actions button,.kit-filters button,.kit-tabs button{min-height:44px;font-size:14px;border-radius:10px}
+.kit-tabs span:not(:empty){background:var(--surface);color:var(--ink)}
+.kit-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kit-tabs button{padding:8px 6px;gap:4px;white-space:nowrap;min-width:0}
+.kit-tabs span:empty{display:none}
+.kit-form label,.kit-route,.kit-inline{font-size:14px}
+.kit-form input,.kit-form select,.kit-form textarea,.kit-route select,.kit-inline select{min-width:0;min-height:48px;font-size:16px;border-color:var(--control-line);border-radius:10px}
+.kit-route{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.kit-item p,.kit-empty,.kit-sync p{font-size:14px}
+.kit-filters{flex-wrap:wrap;gap:8px;overflow:visible}
+.kit-cards li b{font-size:16px;line-height:1.6}
+.kit-cards li a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.kit-tel{font-size:26px;letter-spacing:.02em}
+#list-emergency li:has(a[href="tel:112"]){border-color:light-dark(#b87455,#b46c4c);background:light-dark(#fcf0e5,#41250b)}
+#list-emergency li:has(a[href="tel:112"]) b{color:light-dark(#884729,#d69678)}
+#form-contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kit-notice{bottom:calc(var(--journey-bottom,0px) + 16px);font-size:14px;z-index:var(--z-toast)}
+@media(max-width:768px){
+ .trip-page-actions #save-offline{max-width:180px;font-size:12px;padding:6px 8px}
+ .trip-page-actions .share-button{font-size:14px!important}
+ #journey-nav strong{font-size:13px}#journey-nav svg{width:21px;height:21px}
+ .re-pair{grid-template-columns:minmax(0,1fr)}
+ .kit-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #form-checklist label:has([name=due]){grid-column:1/-1}
+ #form-contacts{grid-template-columns:minmax(0,1fr)}
+ .kit-header{gap:8px;flex-wrap:wrap}.kit-header .brand{font-size:12px}
+}
+
+@media(max-width:380px){.kit-tabs span{display:none}}
+@media(max-width:768px){:root{--journey-blur:12px}}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--journey-glass:light-dark(#fffdf9,#302308)}
+  #journey-nav,body[data-expenses-page=standalone] #journey-nav{background:light-dark(#f7f5f0,#2e2819)}
+}
+@media(prefers-reduced-transparency:reduce){
+  :root{--journey-glass:light-dark(#fffdf9,#302308);--journey-blur:0px}
+  #journey-nav,body[data-expenses-page=standalone] #journey-nav{background:light-dark(#f7f5f0,#2e2819);-webkit-backdrop-filter:none;backdrop-filter:none}
+}

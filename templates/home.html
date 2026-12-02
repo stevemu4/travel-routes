@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#EDF3F9">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="{{SITE_DESCRIPTION}}">
+  <title>{{SITE_TITLE}}</title>
+  <link rel="canonical" href="{{SITE_URL}}">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{SITE_TITLE}}">
+  <meta property="og:description" content="{{SITE_DESCRIPTION}}">
+  <meta property="og:url" content="{{SITE_URL}}">
+  <meta property="og:image" content="{{SITE_SOCIAL_IMAGE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{SITE_TITLE}}">
+  <meta name="twitter:description" content="{{SITE_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{SITE_SOCIAL_IMAGE}}">
+  <link rel="stylesheet" href="/assets/base.css?v=6">
+  <link rel="stylesheet" href="/assets/home.css?v=8">
+  <script src="/assets/site.js?v=5" defer></script>
+<link rel="stylesheet" href="/assets/discovery.css?v=7">
+<link rel="stylesheet" href="/assets/journey-theme.css">
+<link rel="stylesheet" href="/assets/route-catalog.css"><script src="/assets/catalog-data.js" defer></script><script src="/assets/route-catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/soft-ui.css"><link rel="stylesheet" href="/assets/porcelain-ui.css">
+<link rel="stylesheet" href="/assets/travel-navigation.css"><script src="/assets/travel-navigation.js" defer></script><script src="/assets/public-journeys.js" defer></script>
+<link rel="stylesheet" href="/assets/route-visibility.css"><script src="/assets/route-visibility.js" defer></script><link rel="stylesheet" href="/assets/ui-polish.css"><link rel="stylesheet" href="/assets/date-picker.css"><script src="/assets/date-picker.js" defer></script></head>
+<body class="public-home">
+  <a class="skip-link" href="#routes">跳到公开行程</a>
+<header class="travel-header">
+  <a class="travel-brand" href="/" aria-label="Travel Routes 首页"><span class="travel-mark" aria-hidden="true">↗</span><span>TRAVEL ROUTES</span></a>
+  <nav class="travel-links" aria-label="网站导航"><a href="/" data-travel-nav="public">公开行程</a><a href="/journeys/" data-travel-nav="journeys">我的行程</a><a href="/create/" data-travel-nav="create" class="travel-create"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> AI 创建</a></nav>
+  <details class="travel-more"><summary aria-label="更多工具">更多 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="travel-menu"><span class="travel-menu-label">旅行工具</span><a href="/expenses/">旅行账本 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="/memos/">备忘录 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="/admin/#ai" data-travel-admin hidden>管理台与 AI 预算 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></details>
+</header>
+  <header class="shell home-header">
+    <div class="home-intro"><p class="public-kicker">OPEN JOURNEYS · 公开行程</p><h1>下一趟，<br>从这里找到灵感。</h1><p class="home-lead">打开一条路线，查看每天去哪、住哪，以及沿途各站的地图。</p><a class="hero-link" href="/create/">用 AI 规划我的旅行 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    <div class="home-crystal" aria-hidden="true"><img src="/assets/crystal-compass-v2.png" alt="" width="1536" height="1024" decoding="async"><span class="crystal-orbit"></span></div>
+  </header>
+  <main id="routes" class="shell">
+    <div class="collection-heading" id="shared"><div class="collection-title"><h2>公开行程</h2><span class="nav-count" hidden>{{ROUTE_COUNT}}</span><span id="route-count">正在读取…</span></div><button class="catalog-button" id="edit-trips" hidden type="button" aria-expanded="false" aria-controls="catalog-editor">管理行程</button></div>
+    <p class="collection-description" hidden></p>
+    <p id="public-list-status" role="status" hidden></p>
+    <section id="catalog-editor" class="catalog-editor" hidden aria-label="编辑全部旅程"></section><p id="catalog-status" class="catalog-status" role="status" aria-live="polite"></p>
+    <div class="destination-grid">{{ROUTE_CARDS}}</div>
+    <section id="catalog-archive" hidden></section>
+    <details class="image-sources"><summary>照片来源</summary><p>旅程封面 · <a href="/assets/photo-credits.html" target="_blank" rel="noreferrer">查看来源、许可与图片调整说明 ↗</a></p></details>
+    <footer><span>TRAVEL ROUTES · 沿途，都是值得记住的事。</span><span>最后整理于 {{LAST_UPDATED}}</span></footer>
+  </main>
+</body>
+</html>

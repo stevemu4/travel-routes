@@ -1,0 +1,26 @@
+{
+  "slug": "",
+  "visibility": "",
+  "title": "",
+  "shortTitle": "",
+  "pageTitle": "",
+  "dateRange": "",
+  "year": 0,
+  "timezone": "",
+  "timezoneLabel": "",
+  "travelMode": "",
+  "daysLabel": "",
+  "summary": "",
+  "routeLine": "",
+  "description": "",
+  "totalDistance": "",
+  "socialImage": "",
+  "theme": {
+    "deep": "",
+    "accent": ""
+  },
+  "days": [],
+  "liveLinks": [],
+  "prep": [],
+  "emergency": []
+}

@@ -1,0 +1,29 @@
+html[data-session-pending] body{visibility:hidden!important}.site-account-bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:38px;padding:7px max(20px,calc((100vw - 1160px)/2));font:12px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:light-dark(#f6f5fa,#1a152a);border-bottom:1px solid light-dark(#e9e7f0,#252034);color:light-dark(#777087,#75899d);position:relative;z-index:var(--z-toolbar)}.site-account-bar a{color:light-dark(#4d466e,#9992ba);text-decoration:none;max-width:50vw;overflow:hidden;text-overflow:ellipsis}.site-account-bar button{font:inherit;border:0;border-left:1px solid light-dark(#dfdce9,#2c263d);padding:0 0 0 12px;border-radius:0;background:none;color:light-dark(#777087,#75899d);cursor:pointer}.site-account-bar button:focus-visible,.site-account-bar a:focus-visible{outline:2px solid light-dark(#6c648c,#81799f);outline-offset:3px}.site-account-bar span:empty{display:none}
+
+/* Guest pages are marked by the server before any page script runs. */
+html[data-guest-mode] :is(.travel-more,[data-travel-nav="journeys"],[data-travel-nav="create"],a[href^="/create/"],a[href^="/journeys/"],a[href^="/expenses/"],a[href^="/kit/"],a[href^="/memos/"],#journey-nav,#edit-trips,.trip-page-actions,#trip-share,#ai-dialog,#before-you-go,#today-card,.daily-condition,.journey-weather,.prep-links,#save-offline,.day-edit-button){display:none!important}
+html[data-guest-mode] .has-journey-nav{padding-top:0}
+html[data-guest-mode] .guest-mode-label{margin-right:auto;color:light-dark(#43647b,#86a6bd)}
+html[data-guest-mode] .site-account-bar{position:relative;z-index:var(--z-account)}
+html[data-guest-mode] .travel-links{margin-left:auto}
+
+html[data-guest-mode]{--journey-bottom:0px}html[data-guest-mode] a.journey-home{display:none!important}html[data-guest-mode] body.has-journey-nav{padding-bottom:0}
+
+/* Always readable while the incoming page is checking access; no private content is revealed. */
+.travel-navigation-feedback{position:fixed;top:calc(76px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:var(--z-feedback);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:12px 22px;border:1px solid light-dark(#b7c9da,#31485f);background:light-dark(#fff,#15191e);color:light-dark(#1e3856,#a3bfdf);border-radius:32px;box-shadow:0 6px 24px #2434481a;font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;pointer-events:none;visibility:visible!important}.travel-navigation-feedback[hidden]{display:none!important}.travel-navigation-message{min-width:0;overflow-wrap:anywhere}.travel-navigation-spinner{display:inline-block;flex-shrink:0;width:16px;height:16px;border:2px solid light-dark(#d9e4f2,#182c46);border-top-color:light-dark(#0869c6,#529ce3);border-radius:50%;animation:travel-navigation-spin .85s linear infinite}@keyframes travel-navigation-spin{to{transform:rotate(360deg)}}@media(max-width:650px){.travel-navigation-feedback{top:calc(64px + env(safe-area-inset-top));padding:11px 18px;font-size:14px;width:max-content}}@media print{.travel-navigation-feedback{display:none!important}}
+
+.session-retry{display:none}
+html[data-session-pending][data-session-retry] .session-retry{margin:0;display:grid;justify-items:center;gap:12px;visibility:visible!important;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:var(--z-feedback);width:min(360px,calc(100% - 32px));box-sizing:border-box;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:500 15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-align:center}
+.session-retry p{margin:0}.session-retry button{min-height:44px;padding:8px 20px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font:inherit;cursor:pointer}
+html[data-session-retry] .travel-navigation-feedback{display:none!important}
+
+.site-account-menu{position:relative}
+.site-account-menu summary{cursor:pointer;line-height:24px;max-width:48vw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.site-account-menu summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 3px 3px 8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);transition:transform var(--motion-control) var(--ease-snappy)}
+.site-account-menu[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.site-account-menu summary{list-style:none}.site-account-menu summary::-webkit-details-marker{display:none}
+.site-account-menu summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.site-account-menu>div{position:absolute;inset:auto 0 auto auto;top:calc(100% + 4px);min-width:132px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:1}
+.site-account-menu>div :is(a,button){display:flex;align-items:center;width:100%;min-height:44px;box-sizing:border-box;text-align:start;padding:4px 12px;color:var(--ink);border:0;border-radius:8px;font:inherit}
+@media(hover:hover) and (pointer:fine){.site-account-menu>div :is(a,button):hover{background:var(--accent-soft)}}
+@media(prefers-reduced-motion:reduce){.site-account-menu summary::after{transition:none}}

@@ -1,0 +1,208 @@
+:root {
+  color-scheme: light dark;
+  --warm: light-dark(#b7444f,#be515b);
+  --shadow: 0 16px 40px light-dark(#23354b0a,#aec1d90a);
+  --journey-background: radial-gradient(ellipse at 85% 0%,light-dark(#e6f3ff70,#0a253e70),transparent 48%),linear-gradient(145deg,light-dark(#fafbfc,#161d24),light-dark(#f0f3f6,#1b242d) 70%,light-dark(#f8fafc,#121e2a));
+  --journey-glass: linear-gradient(180deg,light-dark(#fff,#15191e),light-dark(#fafcfe,#091c2f));
+  --journey-rim: var(--soft-rim);
+  --journey-shadow: var(--soft-raised);
+  --soft-raised: var(--shadow-raised);
+  --soft-key: linear-gradient(180deg,light-dark(#fff,#15191e),light-dark(#f4f7fa,#14202c));
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
+  --motion-fast: 100ms;
+  --motion-control: 170ms;
+  --motion-panel: 270ms;
+  --motion-sheet: 330ms;
+  --paper: #edf3f9; --surface: #fff; --ink: #1d3145; --muted: #52677a;
+  --line: #dce7f2; --accent: #176ca9; --accent-soft: #e3f4fd;
+  --deep: #174a72; --deep-2: #173e5e; --control-line: #899dad; --focus-ring: #0965a3;
+  --travel-ink: var(--ink); --travel-muted: var(--muted); --travel-line: var(--line); --travel-accent: var(--accent);
+  --z-underlay:-1; --z-ground:0; --z-content:1; --z-raised:2; --z-pinned:10;
+  --z-toolbar:20; --z-menu:50; --z-map-caption:450; --z-map-control:500; --z-map-status:1000;
+  --z-header:1100; --z-nav:1200; --z-brand:1201; --z-toast:1300; --z-account:2100;
+  --z-network:4000; --z-skip:5000; --z-feedback:10000;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:#101822; --surface:#1c2836; --ink:#edf4fc; --muted:#b6c7d8;
+    --line:#36485a; --accent:#88c7ff; --accent-soft:#233e55;
+    --deep:#b6dcfa; --deep-2:#a4cae7; --control-line:#758ba0; --focus-ring:#95d3ff;
+  }
+  .leaflet-control a, .leaflet-popup-content-wrapper, .leaflet-popup-tip {background:var(--surface);color:var(--ink)}
+  .leaflet-control-attribution {color:#283646}
+}
+.kit-notice {z-index:var(--z-toast)}
+.trip-page .mobilebar {z-index:var(--z-header)}
+
+
+.tr-confirm,.publication-notice,.tr-undo {
+  padding:12px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;
+}
+.tr-confirm p {margin:0 0 8px}
+.tr-confirm button+button,.tr-undo button {margin-inline-start:8px}
+.tr-notices {position:fixed;z-index:var(--z-toast);inset:auto 12px calc(var(--journey-bottom,0px) + max(14px,env(safe-area-inset-bottom)));display:grid;justify-items:center;gap:8px;pointer-events:none}
+.tr-undo {box-sizing:border-box;pointer-events:auto;max-width:100%;width:fit-content;overflow-wrap:anywhere;box-shadow:0 8px 26px #0003}
+.tr-undo button,.tr-confirm button {min-height:44px;padding-inline:12px}
+.publication-notice {border-inline-start:3px solid var(--accent)}
+.catalog-kind {display:inline-block;font-size:.75rem;font-weight:600;color:var(--muted);margin-inline-end:.5rem}
+.tr-sheet-handle {display:none!important}
+/* Individual scale composes with fixed-position and map transforms without a JS decoration pass. */
+:where(button,a[href],summary,[role=button]) {transition:scale var(--motion-fast) var(--ease-snappy)}
+@media (prefers-reduced-motion:no-preference) {
+  :is(button,a[href],summary,[role=button]):active:not(:disabled,[aria-disabled=true],.tr-sheet-handle) {scale:.98}
+}
+:where(.daychip,.journey-days button) {position:relative}
+.tr-day-glow {position:absolute;inset:0;background:var(--accent);border-radius:inherit;pointer-events:none;transform-origin:left center}
+details>summary {cursor:pointer}
+.tr-undo,.ex-main,.location-progress,.calendar-grid,.ad-budget,.kit-tabs,.memo-filter {font-variant-numeric:tabular-nums}
+.kit-item label>span {position:relative}
+.kit-item label>span::after {content:"";position:absolute;inset-inline:0;top:50%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--motion-control) var(--ease-snappy)}
+.kit-item.is-done label>span::after {transform:scaleX(1)}
+.kit-item input:checked {animation:tr-check var(--motion-panel) var(--ease-spring)}
+@keyframes tr-check {0%{transform:scale(.9)}55%{transform:scale(1.12)}100%{transform:none}}
+[data-copied=true]::after {content:"✓";display:inline-block;margin-inline-start:6px;animation:tr-tick var(--motion-panel) var(--ease-snappy)}
+@keyframes tr-tick {from{transform:scale(.88);opacity:.3}to{transform:none;opacity:1}}
+.guide-content section,.guide-chapter,.ex-day-group:not(:first-of-type) {content-visibility:auto;contain-intrinsic-block-size:auto 220px}
+.destination-photo img,.guide-gallery img {aspect-ratio:3/2;object-fit:cover}
+.visit-note-form {display:flex;gap:6px}.visit-note-form input {min-width:0;flex:1}
+/* The browser owns modality and disclosures. CSS only explains the visual change. */
+@media (prefers-reduced-motion:no-preference) {
+  dialog {
+    --tr-drop:5px;
+    opacity:0;
+    translate:0 var(--tr-drop);
+    transition:opacity var(--motion-fast) var(--ease-exit), translate var(--motion-fast) var(--ease-exit),
+               display var(--motion-fast) allow-discrete, overlay var(--motion-fast) allow-discrete;
+  }
+  dialog[open] {
+    opacity:1;
+    translate:0 0;
+    transition-duration:var(--motion-control);
+    transition-timing-function:var(--ease-spring);
+  }
+  dialog[data-tr-dragging] {transition:none}
+  dialog::backdrop {
+    opacity:0;
+    transition:opacity var(--motion-fast) var(--ease-snappy),
+               display var(--motion-fast) allow-discrete, overlay var(--motion-fast) allow-discrete;
+  }
+  dialog[open]::backdrop {opacity:1}
+  dialog:not([open]),dialog:not([open])::backdrop {pointer-events:none}
+  @starting-style {
+    dialog[open] {opacity:0;translate:0 var(--tr-drop)}
+    dialog[open]::backdrop {opacity:0}
+  }
+  @supports selector(details::details-content) {
+    details::details-content {
+      opacity:0;
+      transition:opacity var(--motion-fast) var(--ease-snappy), content-visibility var(--motion-fast) allow-discrete;
+    }
+    details[open]::details-content {opacity:1}
+  }
+  :where(.destination-grid,.library-grid,#memo-list,.kit-list) > :is(article,li,.destination-entry):nth-child(-n+4) {
+    transition:opacity var(--motion-control) var(--ease-snappy);
+  }
+  @starting-style {
+    :where(.destination-grid,.library-grid,#memo-list,.kit-list) > :is(article,li,.destination-entry):nth-child(-n+4) {opacity:.82}
+  }
+}
+@media (max-width:640px) and (prefers-reduced-motion:no-preference) {
+  dialog {--tr-drop:28px}
+  dialog[open] {transition-duration:var(--motion-panel)}
+}
+/* A drag always follows the pointer, even with reduced motion enabled. */
+html body dialog .tr-sheet-handle:active {cursor:grabbing}
+dialog::backdrop {background:rgb(9 21 35 / .45)!important;backdrop-filter:none!important}
+@media (max-width:640px) {
+  html body dialog {
+    box-sizing:border-box!important;position:fixed!important;inset:auto 0 0!important;margin:0 auto!important;
+    width:100%!important;max-width:100%!important;max-height:calc(100dvh - 24px)!important;
+    border-radius:24px 24px 0 0!important;overflow:auto;overscroll-behavior:contain;
+    padding-bottom:max(18px,env(safe-area-inset-bottom))!important;
+  }
+  html body dialog .tr-sheet-handle {display:block!important;position:relative;width:100%;height:24px;min-height:24px;margin:0 auto 6px;border:0;padding:0;touch-action:none;cursor:grab;background:transparent;color:var(--muted);box-shadow:none}
+  .tr-sheet-handle::after {content:"";display:block;width:40px;height:4px;border-radius:8px;background:currentColor;opacity:.55;margin:auto}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media (prefers-color-scheme:dark) {
+  :root {--ink-900:var(--ink);--ink-700:#cedce9;--ink-500:var(--muted);--sunken:#142231;--surface-low:#182737;--rim:#45596d;--rim-soft:#354658;--journey-glass:linear-gradient(155deg,#223344,#192735);--soft-key:linear-gradient(160deg,#2a4052,#203142);--journey-rim:inset 0 1px 0 #ffffff16;--shadow-raised:var(--journey-rim),0 8px 24px #0003}
+  html body .experience-mobile-switch button[aria-pressed=true],html body .faroe-guide-entry {background:var(--accent-soft);color:var(--ink);border-color:var(--control-line)}
+  .faroe-guide-entry .guide-entry-copy :is(strong,small,span){color:var(--ink)}
+  .faroe-guide-entry .guide-entry-cta {background:var(--surface);color:var(--accent)}
+  html body :is(input,select,textarea):not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=file]){color:var(--ink);background-color:var(--surface);border-color:var(--control-line)}
+  .leaflet-container .leaflet-bar a {background:var(--surface);color:var(--ink)}
+}
+.kit-item label {position:relative}
+.kit-item .kit-checkmark {position:absolute;inset:3px auto auto 1px;width:20px;height:20px;pointer-events:none;color:var(--surface);opacity:0}
+.kit-item input:checked+.kit-checkmark {opacity:1;animation:tr-tick var(--motion-control) var(--ease-snappy)}
+.kit-item.is-done label span {text-decoration:none}
+[data-copied=true]::after {content:"";width:.95em;height:.95em;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m3 10 5 5L17 4' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain}
+.tr-complete {position:relative;-webkit-text-fill-color:transparent}
+.tr-complete>:is(span,svg) {opacity:0}
+.tr-complete::after {content:"✓";position:absolute;inset:0;display:grid;place-items:center;-webkit-text-fill-color:currentColor;animation:tr-tick var(--motion-control) var(--ease-snappy)}
+[aria-invalid=true]:is(input,textarea,select) {outline:2px solid light-dark(#98242b,#ffaaaa);outline-offset:1px}
+.tr-validation {display:block;color:light-dark(#98242b,#ffaaaa);font-size:.85em}
+#count-checklist,#count-pack,#ad-budget-value,#memo-count,#ex-converted {font-variant-numeric:tabular-nums}
+details>summary::marker {content:""}
+details>summary:not(.ex-entry>summary)::before {content:"⌄";display:inline-block;margin-inline-end:.4em;transition:transform var(--motion-control) var(--ease-snappy)}
+details[open]>summary:not(.ex-entry>summary)::before {transform:rotate(180deg)}
+.travel-navigation-feedback:not([hidden]) {animation:tr-feedback var(--motion-fast) var(--ease-snappy) 180ms backwards}
+@keyframes tr-feedback {from{opacity:0}to{opacity:1}}
+
+@media (min-width:641px) {
+  html body dialog:not(#travel-calendar) {margin:auto!important;inset:0!important;max-height:calc(100dvh - 32px);overflow:auto}
+}
+@media (max-width:640px) {
+  :is(#memo-dialog,#trip-share,#ex-dialog,#travel-calendar) :is(.ex-dialog-head,.calendar-heading,.trip-share-head,form>header) {touch-action:none}
+}
+.ex-filter-menu-head,.ex-calendar-grid,.calendar-days {font-variant-numeric:tabular-nums}
+.guide-section,.guide-disclosure,article.guide-place {content-visibility:auto;contain-intrinsic-size:auto 240px}
+
+#studio .privacy-note {color:var(--muted)}
+@media (prefers-color-scheme:dark) {
+  #travel-expenses button.ex-primary,body[data-expenses-page] #travel-expenses button.ex-primary {color:#f4faff}
+}
+.photo-grid img,.guide-intro>img {aspect-ratio:1280/853}
+#guide-content>.table-scroll,#guide-content>ul,#guide-content>ol,.photo-grid figure {content-visibility:auto;contain-intrinsic-block-size:auto 260px}
+
+/* The photograph keeps its luminance when the surrounding page changes theme. */
+.public-home .destination-photo .photo-label {color:#fff;text-shadow:0 1px 3px #000b}
+.public-home .destination-photo::after {background:linear-gradient(transparent 46%,#101b27a8)}
+
+/* === Final visual & mobile sheet polish === */
+@media (prefers-color-scheme: dark) {
+  .public-home .destination-photo img,
+  .destination-photo img {
+    filter: brightness(0.86) contrast(1.04) saturate(0.95);
+  }
+  html body dialog .tr-sheet-handle::after {
+    background: rgb(237 244 252 / 0.36);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  html body dialog {
+    max-height: calc(100dvh - 52px) !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+  html body dialog .tr-sheet-handle {
+    height: 32px;
+    min-height: 32px;
+    margin: -3px auto 3px;
+  }
+  html body dialog .tr-sheet-handle::after {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: light-dark(rgb(29 49 69 / 0.24), rgb(237 244 252 / 0.36));
+    opacity: 1;
+  }
+  /* body.has-journey-nav already reserves --journey-bottom for the floating nav; no second reserve here. */
+}

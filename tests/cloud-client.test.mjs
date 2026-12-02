@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {makeApi,validVault} from '../server/sync-api.mjs';
+test('cloud client imports guests explicitly, retries offline edits, preserves conflicts and isolates accounts',async()=>{
+  const objects=new Map();const store={get:async k=>structuredClone(objects.get(k)||null),setJSON:async(k,v,o={})=>{if(o.onlyIfNew&&objects.has(k))throw Object.assign(new Error(),{code:'PRECONDITION_FAILED'});objects.set(k,structuredClone(v));},delete:async k=>objects.delete(k),list:async({prefix})=>({blobs:[...objects.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))})};
+  const api=makeApi(store,{rateLimit:false});const elements=new Map();const element=id=>{if(!elements.has(id))elements.set(id,{value:'',hidden:false,disabled:false,textContent:''});return elements.get(id);};
+  const doc=new EventTarget();doc.getElementById=element;doc.visibilityState='visible';
+  const win=new EventTarget();const guest=[{id:'guest-trip',title:'原始旅行',updatedAt:'old',snapshot:{dayStates:[]},history:[]}];const accounts=new Map([['guest',structuredClone(guest)]]);let account='guest',current=structuredClone(guest);let cookie='';let online=true;
+  win.travelSyncBridge={getRecords:()=>structuredClone(current),validRecords:records=>validVault({schema:1,records}),getGuestRecords:()=>structuredClone(guest),replaceRecords:records=>{current=structuredClone(records);accounts.set(account,current);},switchAccount:user=>{accounts.set(account,structuredClone(current));account=user?.id||'guest';current=structuredClone(accounts.get(account)||[]);}};
+  const values=new Map();globalThis.localStorage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};globalThis.document=doc;globalThis.window=win;Object.defineProperty(globalThis,'navigator',{value:{onLine:true},configurable:true});
+  globalThis.fetch=async(path,options={})=>{if(!online)throw new TypeError('offline');const headers=new Headers(options.headers);headers.set('Origin','https://travel.test');headers.set('Cookie',cookie);const response=await api(new Request('https://travel.test'+path,{...options,headers}));if(response.headers.has('set-cookie'))cookie=response.headers.get('set-cookie').split(';')[0];return response;};
+  await import('../assets/cloud.js');
+  element('account-username').value='client_alpha';element('account-password').value='long-password-123';element('account-register').onclick();await element('account-form').onsubmit({preventDefault(){}});
+  assert.equal(current.length,0,'guest trips must not upload automatically');assert.equal(element('guest-import').hidden,false);
+  element('guest-import-button').onclick();await element('cloud-sync').onclick();assert.equal(current.length,1);assert.match(element('cloud-status').textContent,/已同步/);
+  const remoteResponse=await fetch('/api/cloud/vault');const remote=await remoteResponse.json();
+  await fetch('/api/cloud/vault',{method:'PUT',headers:{'Content-Type':'application/json','X-Travel-Request':'1'},body:JSON.stringify({baseRevision:remote.revision,operationId:'other-device',vault:{schema:1,records:remote.vault.records.map(r=>({...r,title:'另一台设备'}))}})});
+  current[0].title='离线本机修改';online=false;navigator.onLine=false;await element('cloud-sync').onclick();assert.match(element('cloud-status').textContent,/离线/);assert.equal(current[0].title,'离线本机修改');
+  online=true;navigator.onLine=true;await element('cloud-sync').onclick();assert.equal(current.length,2);assert(current.some(r=>r.title==='另一台设备'));assert(current.some(r=>r.title.includes('离线本机修改')));assert.match(element('cloud-status').textContent,/冲突副本/);
+  await element('account-logout').onclick();assert.equal(account,'guest');assert.deepEqual(current,guest);
+  element('account-open').onclick();element('account-register').onclick();element('account-username').value='client_bravo';element('account-password').value='long-password-123';await element('account-form').onsubmit({preventDefault(){}});assert.equal(current.length,0,'second account must not inherit first account data');
+  await element('account-logout').onclick();element('account-open').onclick();element('account-username').value='client_alpha';element('account-password').value='long-password-123';await element('account-form').onsubmit({preventDefault(){}});assert.equal(current.length,2);
+  await element('account-logout').onclick();
+});

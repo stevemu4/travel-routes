@@ -1,0 +1,17 @@
+{
+  "name": "Travel routes",
+  "short_name": "Travel",
+  "description": "旅行路线与每日行程地图。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5fa",
+  "theme_color": "#181a3d",
+  "icons": [
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

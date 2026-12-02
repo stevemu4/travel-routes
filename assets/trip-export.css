@@ -1,0 +1,30 @@
+#trip-share{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-sizing:border-box;margin:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 20px 70px light-dark(#17344f24,#0006);overflow:auto}
+#trip-share::backdrop{backdrop-filter:blur(4px)}
+.trip-share-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.trip-share-head h2{font-size:22px;line-height:1.4;margin:0}
+#trip-share button{font:inherit;cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:light-dark(#f5f9fd,var(--surface));color:var(--ink)}
+#trip-share button:focus-visible,#trip-share input:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.trip-share-head button{font-size:14px!important}
+#trip-share .tr-sheet-handle{min-height:22px;height:22px;margin:2px auto 8px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#share-link{display:flex;justify-content:space-between;width:100%}
+.trip-export-section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.trip-export-section h3{font-size:17px;margin:0 0 8px}
+.trip-export-section p{font-size:14px;line-height:1.7;color:var(--muted);margin:8px 0 16px}
+#trip-export-routes{border:0;padding:0;margin:20px 0}
+#trip-export-routes legend{font-size:13px;color:var(--muted);margin-bottom:10px}
+#trip-export-routes label{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;cursor:pointer}
+#trip-export-routes label:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+#trip-export-routes input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
+#trip-export-routes strong{display:block;font-size:15px;font-weight:600;line-height:1.5}
+#trip-export-routes small{display:block;color:var(--muted);margin-top:4px;font-size:12px;line-height:1.5}
+#trip-share .trip-export-note{font-size:12px}
+#trip-share #trip-export-download{width:100%;background:var(--accent);color:light-dark(#fff,#101822);border-color:var(--accent);font-weight:600}
+#trip-share button:disabled{opacity:.45;cursor:default}
+#trip-export-status:empty{display:none}
+#trip-export-status{margin-bottom:0}
+@media(max-width:600px){#trip-share{padding:20px}.trip-export-section{margin-top:20px}}
+#trip-export-options {margin:12px 0}
+#trip-export-options>summary {width:fit-content;padding:9px 0;color:var(--accent);font-size:14px}
+#trip-share-url {width:100%;margin-top:8px;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+#trip-share-status {color:var(--muted);font-size:14px;margin:8px 0 0}
+#trip-share-status:empty {display:none}

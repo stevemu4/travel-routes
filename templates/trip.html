@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#181a3d">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="{{TRIP_DESCRIPTION}}">
+<title>{{PAGE_TITLE}}</title>
+<link rel="canonical" href="{{TRIP_URL}}">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{TRIP_DESCRIPTION}}">
+<meta property="og:url" content="{{TRIP_URL}}">
+<meta property="og:image" content="{{TRIP_SOCIAL_IMAGE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{PAGE_TITLE}}">
+<meta name="twitter:description" content="{{TRIP_DESCRIPTION}}">
+<meta name="twitter:image" content="{{TRIP_SOCIAL_IMAGE}}">
+<link rel="stylesheet" href="/assets/vendor/leaflet-1.9.4/leaflet.css"/>
+<link rel="stylesheet" href="/assets/base.css?v=6">
+<link rel="stylesheet" href="/assets/trip.css?v=6">
+<script src="/assets/site.js?v=5" defer></script>
+<link rel="stylesheet" href="/assets/discovery.css?v=7">
+<link rel="stylesheet" href="/assets/weather.css?v=1">
+<link rel="stylesheet" href="/assets/trip-live.css?v=1">
+<link rel="stylesheet" href="/assets/trip-export.css">
+<link rel="stylesheet" href="/assets/route-editor.css">
+<link rel="stylesheet" href="/assets/travel-ai.css">
+</head>
+<body class="trip-page">
+<!-- member-tools -->
+<dialog id="trip-share" aria-labelledby="trip-share-title">
+  <div class="trip-share-head"><h2 id="trip-share-title">分享行程</h2><form method="dialog"><button aria-label="关闭分享">关闭</button></form></div>
+  <p id="trip-share-loading" role="status">正在读取行程…</p>
+  <button id="trip-share-retry" type="button" hidden>重新载入行程</button>
+  <div id="trip-share-content" hidden>
+  <button id="share-link" disabled type="button"><span>分享网页链接</span><span aria-hidden="true">↗</span></button>
+  <input id="trip-share-url" type="url" readonly hidden aria-label="行程链接">
+  <p id="trip-share-status" role="status" aria-live="polite"></p>
+  <section class="trip-export-section" aria-labelledby="trip-export-title">
+    <h3 id="trip-export-title">导出 Excel 行程单</h3>
+    <p>包含每天的行程和逐站明细，保留已保存的路线修改。私人入住资料、账目和临时跳站不随文件导出。</p>
+    <details id="trip-export-options" hidden><summary>合并其他旅程</summary>
+      <fieldset id="trip-export-routes"><legend>选择要导出的旅程</legend></fieldset>
+    </details>
+    <button id="trip-export-download" type="button" disabled>下载 Excel</button>
+    <p id="trip-export-status" role="status" aria-live="polite"></p>
+  </section>
+  </div>
+</dialog>
+<!-- /member-tools -->
+<a class="skip-link" href="#side">跳到行程列表</a>
+<header class="trip-header">
+  <a href="/" class="trip-back" aria-label="返回全部旅程"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5-7 7 7 7M7 12h14"/></svg></a>
+  <a class="brand" href="/" aria-label="返回旅行路线首页"><span class="brand-mark" aria-hidden="true">↗</span><span>Travel routes</span></a>
+  <div class="trip-heading">
+    <h1>{{TRIP_TITLE}}</h1>
+    <p>{{DATE_RANGE}} · {{TRIP_DISTANCE}}</p>
+  </div>
+  <!-- member-tools -->
+  <div class="trip-page-actions"><button type="button" id="ai-open" aria-haspopup="dialog" aria-controls="ai-dialog">✧ AI 调整</button><button type="button" id="sharebtn" disabled aria-haspopup="dialog" aria-controls="trip-share" class="share-button" aria-describedby="sharestatus">分享</button></div>
+  <span id="sharestatus" class="share-status" role="status" aria-live="polite"></span>
+  <!-- /member-tools -->
+</header>
+
+<div class="trip-layout">
+<nav class="mobilebar" aria-label="路线视图与日期">
+  <div class="view-switch" aria-label="切换视图">
+    <button type="button" class="view-button on" data-view="map" aria-pressed="false">地图</button>
+    <button type="button" class="view-button" data-view="list" aria-pressed="true">行程列表</button>
+  </div>
+  <div class="day-navigation"><div id="daychips" class="daychips" role="group" aria-label="选择日期"></div></div>
+</nav>
+
+<div id="wrap">
+  <aside id="side" aria-label="每日行程" tabindex="-1">
+    {{TRIP_GUIDE_LINK}}
+    <div class="route-context"><h2 id="itinerary-title">每日安排</h2><span>{{TRIP_DAYS}} 天 · {{TRIP_STOPS}} 次停靠</span><button type="button" id="overviewchip" aria-pressed="true" aria-label="全部 {{TRIP_DAYS}} 天">看全部 {{TRIP_DAYS}} 天</button></div>
+    <section id="today-card" class="today-card" aria-live="polite" hidden></section>
+
+    <details id="place-browser" class="place-browser">
+      <summary>查找沿途地点 <span id="unique-place-total"></span></summary>
+      <section id="places-panel" aria-label="整趟旅行的地点" hidden>
+        <p class="search-scope">按类型查找这趟旅行里的地点。重复到访的地点合并显示。</p>
+        <div id="category-filters" class="category-filters" aria-label="地点类型"></div>
+        <p id="place-count" role="status" aria-live="polite"></p>
+        <div id="place-list" class="place-list"></div>
+      </section>
+    </details>
+    <section id="itinerary-panel" aria-labelledby="itinerary-title">
+      <div id="selection-context" class="selection-context" hidden></div>
+      <section id="day-timeline" class="day-timeline" aria-label="当天时间轴" hidden></section>
+    <section class="daily-condition" aria-labelledby="condition-heading"><div class="condition-header"><h3 id="condition-heading">出行参考</h3><span id="condition-date"></span></div>
+    <details id="trip-weather" class="trip-weather">
+      <summary aria-label="天气详情"><span id="weather-brief" class="weather-overview"><span class="condition-eyebrow">天气</span><span class="condition-pending">展开查看天气</span></span></summary>
+      <div class="weather-body">
+        <p id="weather-place-name"></p><a id="weather-external" href="https://open-meteo.com/" target="_blank" rel="noreferrer">查看官方天气 ↗</a>
+        <div class="weather-controls"><label for="weather-location">选择到访地点<select id="weather-location"></select></label><button type="button" id="weather-refresh">刷新</button></div>
+        <p id="weather-status" role="status" aria-live="polite"></p>
+        <div id="weather-content"></div>
+        <p class="weather-source">{{TIMEZONE_LABEL}} · 打开时获取，每 30 分钟更新<br>天气数据：<a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>（中文展示、数值取舍）</p>
+      </div>
+    </details>
+    <details id="trip-aurora" class="trip-weather trip-aurora" hidden>
+      <summary><b class="condition-label">极光</b><span id="aurora-headline">正在查看预报…</span></summary>
+      <div class="weather-body">
+        <p><a href="https://en.vedur.is/weather/forecasts/aurora/" target="_blank" rel="noreferrer">官方极光预报 ↗</a></p><p id="aurora-status" role="status" aria-live="polite"></p>
+        <div id="aurora-content"></div>
+        <p class="weather-source">按当晚住处位置估算 21:00–03:00。云量：<a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>（CC BY 4.0）· Kp 预报：NOAA SWPC。极光预报本身误差很大，只作参考。</p>
+      </div>
+    </details>
+    <div id="condition-links"></div></section>
+      <div id="daylist"><p id="route-loading" role="status">正在载入行程…</p></div>
+    </section>
+    <p class="photo-credit"><a href="/assets/photo-credits.html" target="_blank" rel="noreferrer">照片来源与许可 ↗</a></p>
+    <details class="foot" id="before-you-go"><summary>行前须知</summary><p>🛏 为原行程标记的已订住宿。地图连线为示意，公里数为道路里程估算。</p><p>原行程中的价格、营业时间和路况信息，请在出发前重新核实。</p><p>每站的车程与停留时长是规划估算，时间轴只用来判断当天排不排得下，不能代替实际路况。</p>
+      <nav class="prep-links" aria-label="这趟旅行的工具">
+        <a href="/kit/?trip={{TRIP_SLUG}}">
+          <svg class="prep-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 8 1 1 2-2m-3 7 1 1 2-2m3-5h2m-2 6h2"/></svg>
+          <span class="prep-title">同行空间</span>
+          <svg class="prep-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+          <small>清单 · 行程包 · 应急卡</small>
+        </a>
+        <a href="/expenses/?trip={{TRIP_SLUG}}">
+          <svg class="prep-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m4-13h3m-3 4h3m-3 4h2"/></svg>
+          <span class="prep-title">旅行账本</span>
+          <svg class="prep-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+          <small>记消费 · 看预算 · AA</small>
+        </a>
+      </nav>
+    </details>
+  </aside>
+  <div id="map" role="region" aria-label="{{TRIP_TITLE}}地图"></div>
+  <div class="map-note"><span>{{DESTINATION_ENGLISH}} / ON THE MAP</span><strong id="map-selection">{{TRIP_SHORT_TITLE}} · 完整路线</strong><small>点选地图标记，查看沿途停靠点。</small></div>
+</div>
+
+</div>
+
+<button type="button" id="view-toggle" class="view-orb" aria-label="打开地图" title="打开地图"><svg class="map-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg><svg class="list-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></svg></button>
+
+<noscript><p class="no-script">请启用 JavaScript 查看每日行程和地图。</p></noscript>
+<script>window.TRIP = __TRIP_JSON__;</script>
+<script src="/assets/route-data.js"></script>
+<script src="/assets/itinerary-data.js"></script>
+<script src="/assets/itinerary-export.js"></script>
+<script src="/assets/trip-export.js"></script>
+<script src="/assets/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script src="/assets/map-tiles.js?v=1"></script>
+<script src="/assets/weather.js?v=2"></script>
+<script src="/assets/trip-time.js?v=1"></script>
+<script src="/assets/kit-core.js?v=1"></script>
+<script src="/assets/kit-sync.js?v=1"></script>
+<script src="/assets/trip.js?v=12"></script>
+<script src="/assets/trip-live.js?v=1"></script>
+<script src="/assets/route-editor.js"></script>
+<dialog id="ai-dialog" aria-labelledby="ai-title">
+  <div class="ai-head"><div><p class="ai-eyebrow">TRAVEL / AI ASSISTANT</p><h2 id="ai-title">说说你想怎样调整。</h2></div><button type="button" id="ai-close" aria-label="关闭 AI 调整">关闭</button></div>
+  <p>先看建议，再决定是否应用。已保存的安排可以从历史版本恢复。</p>
+  <form id="ai-login" hidden><label>管理账号<input id="ai-login-name" autocomplete="username" autocapitalize="none" maxlength="40" required></label><label>密码<input id="ai-login-password" type="password" autocomplete="current-password" maxlength="128" required></label><button type="submit" class="ai-primary">登录并继续</button></form>
+  <form id="ai-form"><label for="ai-instruction">修改要求<textarea id="ai-instruction" maxlength="2000" required placeholder="例如：第二天少走一些路，把下午留给市中心，保留已经订好的住宿。"></textarea></label><label class="ai-check"><input type="checkbox" id="ai-lock-stays" checked>保留现有住宿及入住日期</label><p class="ai-note">生成建议时会将旅程安排和你的修改要求发送给 DeepSeek。请勿填写证件、入住密码或订单号。</p><button id="ai-generate" class="ai-primary" type="submit">生成修改建议</button></form>
+  <p id="ai-status" role="status" aria-live="polite"></p><div id="ai-results"></div>
+  <div class="ai-actions"><button type="button" id="ai-apply" class="ai-primary" hidden>确认应用到共享行程</button><button type="button" id="ai-undo" hidden>撤销本次修改</button><button type="button" id="ai-reload" hidden>载入最新行程</button></div>
+</dialog>
+<script src="/assets/travel-ai.js"></script>
+</body>
+</html>

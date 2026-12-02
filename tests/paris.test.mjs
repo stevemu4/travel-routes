@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {publicRoute} from '../server/public-routes.mjs';
+import time from '../assets/trip-time.js';
+import exporter from '../assets/itinerary-export.js';
+const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+test('Paris and Brussels remain independent simultaneous trips with private seat details excluded',async()=>{
+ const paris=publicRoute('paris'),brussels=publicRoute('brussels');
+ assert.equal(paris.days.length,4);assert.equal(paris.timezone,'Europe/Paris');
+ assert.deepEqual(paris.days.map(d=>d.d),['10/9 周五','10/10 周六','10/11 周日','10/12 周一']);
+ assert.equal(brussels.days.length,3);assert.match(brussels.days[2].d,/10\/11/);
+ assert(paris.days[0].s.some(s=>s.x.includes('15:42')&&s.x.includes('17:09')));
+ assert(paris.days[3].s.some(s=>s.x.includes('06:46')&&s.x.includes('08:14')));
+ assert.doesNotMatch(JSON.stringify(paris),/5车厢|98座|HiltonGardenInn/);
+ assert.equal(paris.days.slice(0,3).every(d=>d.s.at(-1).bed),true);
+ const w={};Function('window',await read('dist/assets/itinerary-data.js'))(w);
+ assert.deepEqual(w.TRAVEL_EXPORT_ROUTES,[]);const selected=[paris];
+ assert.equal(exporter.model(selected).overview.length,4);assert.equal(exporter.model(selected).end,'2026-10-12');
+ for(const path of ['dist/kit/index.html','dist/expenses/index.html','dist/index.html'])assert(!(await read(path)).includes('15:42'),path);
+});
+test('Paris preserves appointment timing and unknown restaurant and dock coordinates',()=>{
+ const p=publicRoute('paris');
+ const saturday=time.buildTimeline(p.days[1]),sunday=time.buildTimeline(p.days[2]),monday=time.buildTimeline(p.days[3]);
+ assert.equal(time.formatClock(saturday.rows[2].arrive),'13:30');
+ assert.equal(time.formatClock(saturday.rows[5].arrive),'18:30');
+ assert.equal(time.formatClock(saturday.rows[6].arrive),'20:30');
+ assert.equal(time.formatClock(sunday.rows[1].arrive),'10:45');
+ assert.equal(time.formatClock(monday.rows[1].leave),'06:46');
+ assert.equal(time.formatClock(monday.rows[2].arrive),'08:14');
+ const unknown=p.days.flatMap(d=>d.s).filter(s=>s.ll===null);
+ assert.equal(unknown.length,4);assert(unknown.every(s=>/待确认|待定/.test(s.n)));
+ assert(p.prep.some(t=>t.text.includes('DoubleTree')));assert(p.prep.some(t=>t.text.includes('施工')));
+});

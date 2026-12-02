@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>备忘录 · Travel Routes</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/memos.css"><script src="/assets/site.js" defer></script></head>
+<body class="memos-page"><a class="skip-link" href="#memo-main">跳到备忘录</a>
+<main id="memo-main" class="memo-main">
+ <header class="memo-heading"><div class="memo-heading-copy"><span class="memo-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="5" width="19" height="24" rx="5"/><path d="M12 12h9M12 17h9M12 22h5M12 3v5M21 3v5"/></svg></span><div><h1>备忘录</h1><p>想记住的事，随手写在这里。</p></div></div><button id="memo-add" class="memo-primary"><span aria-hidden="true">＋</span> 写一条</button></header>
+ <div class="memo-account"><p id="memo-status" role="status">正在读取…</p><div><button id="memo-sync" hidden>重试同步</button><button id="memo-import" hidden>导入本机记录</button><a href="/expenses/" id="memo-login">登录同步</a></div></div>
+ <div class="memo-filter"><label for="memo-date-filter">记录日期</label><select id="memo-date-filter"><option value="">全部日期</option></select><span id="memo-count" role="status"></span></div>
+ <div id="memo-list"></div><div class="memo-feedback"><p id="memo-notice" role="status" aria-live="polite"></p><button id="memo-undo" hidden>撤销删除</button></div>
+</main>
+<dialog id="memo-dialog" aria-labelledby="memo-dialog-title"><form id="memo-form"><header><h2 id="memo-dialog-title">写一条备忘</h2><button type="button" id="memo-close" aria-label="关闭">×</button></header>
+ <input name="id" type="hidden"><textarea name="content" aria-label="备忘内容" maxlength="4000" rows="9" required placeholder="想记什么都可以……"></textarea>
+ <p id="memo-form-error" role="alert"></p><footer><span>仅自己可见</span><button class="memo-primary" type="submit">保存</button></footer>
+</form></dialog>
+<script src="/assets/memos.js" defer></script>
+</body></html>
