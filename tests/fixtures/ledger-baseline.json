@@ -1,0 +1,385 @@
+{
+  "sourceCommit": "4dc4d98",
+  "cases": [
+    {
+      "name": "personal-and-shared",
+      "ledger": {
+        "schema": 1,
+        "selfId": "alice",
+        "people": [
+          {
+            "id": "alice",
+            "name": "我"
+          },
+          {
+            "id": "bob",
+            "name": "小林"
+          },
+          {
+            "id": "cara",
+            "name": "阿青"
+          }
+        ],
+        "budgetCents": null,
+        "personalBudgetCents": null,
+        "entries": [
+          {
+            "id": "hotel",
+            "title": "住宿",
+            "type": "expense",
+            "status": "paid",
+            "category": "住宿",
+            "currency": "CNY",
+            "amountMinor": 200000,
+            "rateMicros": 1000000,
+            "baseCents": 200000,
+            "baseMode": "rate",
+            "payerId": "alice",
+            "date": "2026-09-08",
+            "day": null,
+            "shares": [
+              {
+                "personId": "alice",
+                "cents": 100000
+              },
+              {
+                "personId": "bob",
+                "cents": 100000
+              }
+            ]
+          },
+          {
+            "id": "coffee",
+            "title": "住宿",
+            "type": "expense",
+            "status": "paid",
+            "category": "餐饮",
+            "currency": "CNY",
+            "amountMinor": 3500,
+            "rateMicros": 1000000,
+            "baseCents": 3500,
+            "baseMode": "rate",
+            "payerId": "alice",
+            "date": "2026-09-08",
+            "day": null,
+            "shares": [
+              {
+                "personId": "alice",
+                "cents": 3500
+              }
+            ]
+          },
+          {
+            "id": "car",
+            "title": "住宿",
+            "type": "expense",
+            "status": "planned",
+            "category": "住宿",
+            "currency": "CNY",
+            "amountMinor": 90000,
+            "rateMicros": 1000000,
+            "baseCents": 90000,
+            "baseMode": "rate",
+            "payerId": "alice",
+            "date": "2026-09-08",
+            "day": null,
+            "shares": [
+              {
+                "personId": "alice",
+                "cents": 30000
+              },
+              {
+                "personId": "bob",
+                "cents": 30000
+              },
+              {
+                "personId": "cara",
+                "cents": 30000
+              }
+            ]
+          }
+        ],
+        "transfers": []
+      },
+      "expected": {
+        "paid": 203500,
+        "planned": 90000,
+        "people": {
+          "alice": {
+            "id": "alice",
+            "name": "我",
+            "paid": 203500,
+            "owed": 103500,
+            "planned": 30000,
+            "balance": 100000
+          },
+          "bob": {
+            "id": "bob",
+            "name": "小林",
+            "paid": 0,
+            "owed": 100000,
+            "planned": 30000,
+            "balance": -100000
+          },
+          "cara": {
+            "id": "cara",
+            "name": "阿青",
+            "paid": 0,
+            "owed": 0,
+            "planned": 30000,
+            "balance": 0
+          }
+        },
+        "categories": {
+          "交通": 0,
+          "住宿": 200000,
+          "餐饮": 3500,
+          "活动门票": 0,
+          "购物": 0,
+          "其他": 0
+        }
+      }
+    },
+    {
+      "name": "uneven-custom-refund",
+      "ledger": {
+        "schema": 1,
+        "selfId": "alice",
+        "people": [
+          {
+            "id": "alice",
+            "name": "我"
+          },
+          {
+            "id": "bob",
+            "name": "小林"
+          },
+          {
+            "id": "cara",
+            "name": "阿青"
+          }
+        ],
+        "budgetCents": null,
+        "personalBudgetCents": null,
+        "entries": [
+          {
+            "id": "hotel",
+            "title": "住宿",
+            "type": "expense",
+            "status": "paid",
+            "category": "住宿",
+            "currency": "CNY",
+            "amountMinor": 10001,
+            "rateMicros": 1000000,
+            "baseCents": 10001,
+            "baseMode": "rate",
+            "payerId": "alice",
+            "date": "2026-09-08",
+            "day": null,
+            "shares": [
+              {
+                "personId": "alice",
+                "cents": 2000
+              },
+              {
+                "personId": "bob",
+                "cents": 3000
+              },
+              {
+                "personId": "cara",
+                "cents": 5001
+              }
+            ]
+          },
+          {
+            "id": "refund",
+            "title": "住宿",
+            "type": "refund",
+            "status": "paid",
+            "category": "住宿",
+            "currency": "CNY",
+            "amountMinor": 3333,
+            "rateMicros": 1000000,
+            "baseCents": 3333,
+            "baseMode": "rate",
+            "payerId": "alice",
+            "date": "2026-09-08",
+            "day": null,
+            "originalId": "hotel"
+          }
+        ],
+        "transfers": [
+          {
+            "id": "old-transfer",
+            "from": "bob",
+            "to": "alice",
+            "cents": 500,
+            "date": "2026-09-08"
+          }
+        ]
+      },
+      "expected": {
+        "paid": 6668,
+        "planned": 0,
+        "people": {
+          "alice": {
+            "id": "alice",
+            "name": "我",
+            "paid": 6668,
+            "owed": 1334,
+            "planned": 0,
+            "balance": 4834
+          },
+          "bob": {
+            "id": "bob",
+            "name": "小林",
+            "paid": 0,
+            "owed": 2000,
+            "planned": 0,
+            "balance": -1500
+          },
+          "cara": {
+            "id": "cara",
+            "name": "阿青",
+            "paid": 0,
+            "owed": 3334,
+            "planned": 0,
+            "balance": -3334
+          }
+        },
+        "categories": {
+          "交通": 0,
+          "住宿": 6668,
+          "餐饮": 0,
+          "活动门票": 0,
+          "购物": 0,
+          "其他": 0
+        }
+      }
+    },
+    {
+      "name": "foreign-actual-multiday",
+      "ledger": {
+        "schema": 1,
+        "selfId": "alice",
+        "people": [
+          {
+            "id": "alice",
+            "name": "我"
+          },
+          {
+            "id": "bob",
+            "name": "小林"
+          },
+          {
+            "id": "cara",
+            "name": "阿青"
+          }
+        ],
+        "budgetCents": null,
+        "personalBudgetCents": null,
+        "entries": [
+          {
+            "id": "foreign",
+            "title": "住宿",
+            "type": "expense",
+            "status": "paid",
+            "category": "住宿",
+            "currency": "EUR",
+            "amountMinor": 1999,
+            "rateMicros": 8000000,
+            "baseCents": 15000,
+            "baseMode": "actual",
+            "payerId": "bob",
+            "date": "2026-09-08",
+            "day": null,
+            "shares": [
+              {
+                "personId": "alice",
+                "cents": 5000
+              },
+              {
+                "personId": "bob",
+                "cents": 5000
+              },
+              {
+                "personId": "cara",
+                "cents": 5000
+              }
+            ],
+            "dateEnd": "2026-09-14"
+          },
+          {
+            "id": "deleted",
+            "title": "住宿",
+            "type": "expense",
+            "status": "paid",
+            "category": "住宿",
+            "currency": "CNY",
+            "amountMinor": 999,
+            "rateMicros": 1000000,
+            "baseCents": 999,
+            "baseMode": "rate",
+            "payerId": "alice",
+            "date": "2026-09-08",
+            "day": null,
+            "shares": [
+              {
+                "personId": "alice",
+                "cents": 333
+              },
+              {
+                "personId": "bob",
+                "cents": 333
+              },
+              {
+                "personId": "cara",
+                "cents": 333
+              }
+            ],
+            "deleted": true
+          }
+        ],
+        "transfers": []
+      },
+      "expected": {
+        "paid": 15000,
+        "planned": 0,
+        "people": {
+          "alice": {
+            "id": "alice",
+            "name": "我",
+            "paid": 0,
+            "owed": 5000,
+            "planned": 0,
+            "balance": -5000
+          },
+          "bob": {
+            "id": "bob",
+            "name": "小林",
+            "paid": 15000,
+            "owed": 5000,
+            "planned": 0,
+            "balance": 10000
+          },
+          "cara": {
+            "id": "cara",
+            "name": "阿青",
+            "paid": 0,
+            "owed": 5000,
+            "planned": 0,
+            "balance": -5000
+          }
+        },
+        "categories": {
+          "交通": 0,
+          "住宿": 15000,
+          "餐饮": 0,
+          "活动门票": 0,
+          "购物": 0,
+          "其他": 0
+        }
+      }
+    }
+  ]
+}
