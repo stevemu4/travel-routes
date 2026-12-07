@@ -1,4 +1,6 @@
-# Travel Routes
+# 旅行者 · Travel Routes
+
+旅行业务的源码、公开路线与站点资源统一保存在本库。 [历史改动说明](./CHANGELOG.md)
 
 独立的旅行路线站，生产域名为 `https://travel.auspex-ai.cn`。公开路线采用静态页面，私人旅行通过独立账号和云端接口同步。
 

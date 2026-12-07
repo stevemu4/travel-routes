@@ -1,9 +1,291 @@
 {
-  "label": "",
-  "english": "",
-  "intro": "",
-  "image": "",
-  "imageAlt": "",
-  "categories": [],
-  "stops": []
+  "label": "法罗群岛＋哥本哈根",
+  "english": "FAROE ISLANDS / COPENHAGEN",
+  "intro": "4人 · 法罗5晚＋哥本哈根2晚 · 007岛与海鹦岛 · 6月13日国内到达",
+  "image": "/assets/faroe/kallur.jpg",
+  "imageAlt": "Kalsoy岛北端的Kallur灯塔与海岸山脊",
+  "categories": [
+    {
+      "id": "nature",
+      "label": "海岛与自然"
+    },
+    {
+      "id": "hike",
+      "label": "徒步与007"
+    },
+    {
+      "id": "village",
+      "label": "村落"
+    },
+    {
+      "id": "city",
+      "label": "城市与市集"
+    },
+    {
+      "id": "stay",
+      "label": "住宿"
+    },
+    {
+      "id": "transport",
+      "label": "交通"
+    },
+    {
+      "id": "other",
+      "label": "机动安排"
+    }
+  ],
+  "stops": [
+    {
+      "name": "哥本哈根机场 CPH",
+      "category": "transport",
+      "placeId": "faroe-cph",
+      "placeName": "哥本哈根机场 CPH"
+    },
+    {
+      "name": "瓦加尔机场 FAE",
+      "category": "transport",
+      "placeId": "faroe-fae",
+      "placeName": "瓦加尔机场 FAE"
+    },
+    {
+      "name": "新港 Nyhavn",
+      "category": "city",
+      "placeId": "faroe-nyhavn",
+      "placeName": "新港 Nyhavn",
+      "image": "/assets/faroe/nyhavn.jpg",
+      "imageAlt": "新港 Nyhavn实景照片",
+      "credit": "Jakub Hałun / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Nyhavn,_Copenhagen,_20220618_1728_7354.jpg"
+    },
+    {
+      "name": "Bøur 小村",
+      "category": "village",
+      "placeId": "faroe-bour",
+      "placeName": "Bøur 小村",
+      "image": "/assets/faroe/bour.jpg",
+      "imageAlt": "Bøur 小村实景照片",
+      "credit": "Pouillof / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Village_of_B%C3%B8ur.jpg"
+    },
+    {
+      "name": "Gásadalur · Múlafossur 瀑布",
+      "category": "nature",
+      "placeId": "faroe-mulafossur",
+      "placeName": "Gásadalur · Múlafossur 瀑布",
+      "image": "/assets/faroe/mulafossur.jpg",
+      "imageAlt": "Gásadalur · Múlafossur 瀑布实景照片",
+      "credit": "briantoronto / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Mulafossur.jpg"
+    },
+    {
+      "name": "Trælanípa 悬湖视角",
+      "category": "hike",
+      "placeId": "faroe-tralani",
+      "placeName": "Trælanípa 悬湖视角",
+      "image": "/assets/faroe/tralani.jpg",
+      "imageAlt": "Trælanípa 悬湖视角实景照片",
+      "credit": "Ekrem Canli / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%B8rv%C3%A1gsvatn_from_Tr%C3%A6lan%C3%ADpa.jpg"
+    },
+    {
+      "name": "Sørvágur · Mykines 渡轮码头",
+      "category": "transport",
+      "placeId": "faroe-sorvagur",
+      "placeName": "Sørvágur · Mykines 渡轮码头"
+    },
+    {
+      "name": "Mykines 海鹦岛",
+      "category": "nature",
+      "placeId": "faroe-mykines",
+      "placeName": "Mykines 海鹦岛",
+      "image": "/assets/faroe/mykines.jpg",
+      "imageAlt": "Mykines岛草坡上的海鹦",
+      "credit": "DavideGorla / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Puffins_in_Mykines_02.jpg"
+    },
+    {
+      "name": "Saksun 村落与湖湾",
+      "category": "village",
+      "placeId": "faroe-saksun",
+      "placeName": "Saksun 村落与湖湾",
+      "image": "/assets/faroe/saksun.jpg",
+      "imageAlt": "Saksun 村落与湖湾实景照片",
+      "credit": "MiroRosa / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Saksun,_Faroe_Islands.jpg"
+    },
+    {
+      "name": "Tjørnuvík 海滩",
+      "category": "nature",
+      "placeId": "faroe-tjornuvik",
+      "placeName": "Tjørnuvík 海滩",
+      "image": "/assets/faroe/tjornuvik.jpg",
+      "imageAlt": "从Eiðiskollur远望Tjørnuvík村落与海湾",
+      "credit": "kallerna / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Tjornuvik_from_Eidiskollur.jpg"
+    },
+    {
+      "name": "Eiði 小村",
+      "category": "village",
+      "placeId": "faroe-eidi",
+      "placeName": "Eiði 小村",
+      "image": "/assets/faroe/eidi.jpg",
+      "imageAlt": "Eiði 小村实景照片",
+      "credit": "Ekrem Canli / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Ei%C3%B0i_2022.jpg"
+    },
+    {
+      "name": "Gjógv 天然峡湾港口",
+      "category": "village",
+      "placeId": "faroe-gjogv",
+      "placeName": "Gjógv 天然峡湾港口",
+      "image": "/assets/faroe/gjogv.jpg",
+      "imageAlt": "Gjógv 天然峡湾港口实景照片",
+      "credit": "Stig Nygaard / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Gj%C3%B3gv-2.jpg"
+    },
+    {
+      "name": "Klaksvík · Kalsoy 渡轮码头",
+      "category": "transport",
+      "placeId": "faroe-klaksvik",
+      "placeName": "Klaksvík · Kalsoy 渡轮码头"
+    },
+    {
+      "name": "Syðradalur · Kalsoy 岛码头",
+      "category": "transport",
+      "placeId": "faroe-sydradalur",
+      "placeName": "Syðradalur · Kalsoy 岛码头"
+    },
+    {
+      "name": "Trøllanes · Kallur 徒步起点",
+      "category": "hike",
+      "placeId": "faroe-trollanes",
+      "placeName": "Trøllanes · Kallur 徒步起点"
+    },
+    {
+      "name": "Kallur 灯塔",
+      "category": "hike",
+      "placeId": "faroe-kallur",
+      "placeName": "Kallur 灯塔",
+      "image": "/assets/faroe/kallur.jpg",
+      "imageAlt": "Kallur 灯塔实景照片",
+      "credit": "Ekrem Canli / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Kallur_kalsoy_2.jpg"
+    },
+    {
+      "name": "James Bond 007 纪念墓碑",
+      "category": "hike",
+      "placeId": "faroe-bond",
+      "placeName": "James Bond 007 纪念墓碑",
+      "image": "/assets/faroe/bond.jpg",
+      "imageAlt": "James Bond 007 纪念墓碑实景照片",
+      "credit": "Ekrem Canli / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:James_bond_tombstone_kalsoy.jpg"
+    },
+    {
+      "name": "Mikladalur · 海豹女雕像",
+      "category": "village",
+      "placeId": "faroe-mikladalur",
+      "placeName": "Mikladalur · 海豹女雕像",
+      "image": "/assets/faroe/mikladalur.jpg",
+      "imageAlt": "Mikladalur · 海豹女雕像实景照片",
+      "credit": "lamblukas / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Seal_Woman,_Mikladalur,_Kalsoy,_Faroe_Islands.jpg"
+    },
+    {
+      "name": "Tinganes · 托尔斯港老城",
+      "category": "city",
+      "placeId": "faroe-tinganes",
+      "placeName": "Tinganes · 托尔斯港老城",
+      "image": "/assets/faroe/tinganes.jpg",
+      "imageAlt": "Tinganes · 托尔斯港老城实景照片",
+      "credit": "Erik Christensen / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Tinganes,_T%C3%B3rshavn_2004.1.jpg"
+    },
+    {
+      "name": "Kirkjubøur 历史村落",
+      "category": "village",
+      "placeId": "faroe-kirkjubour",
+      "placeName": "Kirkjubøur 历史村落",
+      "image": "/assets/faroe/kirkjubour.jpg",
+      "imageAlt": "Kirkjubøur 历史村落实景照片",
+      "credit": "Ymblanter / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Kirkjub%C3%B8ur_Panorama_seen_from_Kirkjub%C3%B8ur_6_to_the_northwest.jpg"
+    },
+    {
+      "name": "国王新广场 Kongens Nytorv",
+      "category": "city",
+      "placeId": "faroe-kongens",
+      "placeName": "国王新广场 Kongens Nytorv",
+      "image": "/assets/faroe/kongens.jpg",
+      "imageAlt": "国王新广场 Kongens Nytorv实景照片",
+      "credit": "Dicklyon / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Kongens_Nytorv_pano.jpg"
+    },
+    {
+      "name": "Torvehallerne 市集",
+      "category": "city",
+      "placeId": "faroe-torvehallerne",
+      "placeName": "Torvehallerne 市集",
+      "image": "/assets/faroe/torvehallerne.jpg",
+      "imageAlt": "Torvehallerne 市集实景照片",
+      "credit": "Jorge Franganillo / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Copenhagen_Torvehallerne_(30267894558).jpg"
+    },
+    {
+      "name": "国王花园 Kongens Have",
+      "category": "city",
+      "placeId": "faroe-garden",
+      "placeName": "国王花园 Kongens Have",
+      "image": "/assets/faroe/garden.jpg",
+      "imageAlt": "国王花园 Kongens Have实景照片",
+      "credit": "Cederskjold / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:The_King%27s_Garden_and_Rosenborg_Castle_-_Copenhagen.jpg"
+    },
+    {
+      "name": "Strøget 购物街",
+      "category": "city",
+      "placeId": "faroe-stroget",
+      "placeName": "Strøget 购物街",
+      "image": "/assets/faroe/stroget.jpg",
+      "imageAlt": "Strøget步行街上的Amagertorv广场夜景",
+      "credit": "Thomas Cummins from San Antonio, USA / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Amagertorv_in_Copenhagen_by_night..jpg"
+    },
+    {
+      "name": "瓦加尔岛住宿 · 待预订",
+      "category": "stay",
+      "placeId": "faroe-vagar-stay",
+      "placeName": "瓦加尔岛住宿 · 待预订"
+    },
+    {
+      "name": "托尔斯港住宿 · 待预订",
+      "category": "stay",
+      "placeId": "faroe-torshavn-stay",
+      "placeName": "托尔斯港住宿 · 待预订"
+    },
+    {
+      "name": "哥本哈根市区住宿 · 待预订",
+      "category": "stay",
+      "placeId": "faroe-cph-stay",
+      "placeName": "哥本哈根市区住宿 · 待预订"
+    },
+    {
+      "name": "抵达国内 · 上海／广州",
+      "category": "transport",
+      "placeId": "faroe-home",
+      "placeName": "抵达国内 · 上海／广州"
+    },
+    {
+      "name": "天气机动 · 按完成情况择一安排",
+      "category": "other",
+      "placeId": "faroe-flex",
+      "placeName": "天气机动 · 按完成情况择一安排"
+    },
+    {
+      "name": "回酒店取行李 · 酒店待定",
+      "category": "transport",
+      "placeId": "faroe-luggage",
+      "placeName": "回酒店取行李 · 酒店待定"
+    }
+  ]
 }

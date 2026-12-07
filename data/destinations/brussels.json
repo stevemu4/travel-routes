@@ -1,9 +1,135 @@
 {
-  "label": "",
-  "english": "",
-  "intro": "",
-  "categories": [],
-  "stops": [],
-  "image": "",
-  "imageAlt": ""
+  "label": "布鲁塞尔",
+  "english": "BRUSSELS",
+  "intro": "布鲁塞尔连住两晚：10/9 老城广场，10/10 先布鲁日、再根特，晚间回原酒店；10/11 前往机场。",
+  "categories": [
+    {
+      "id": "landmark",
+      "label": "地标与广场"
+    },
+    {
+      "id": "museum",
+      "label": "博物馆"
+    },
+    {
+      "id": "market",
+      "label": "市集与购物"
+    },
+    {
+      "id": "park",
+      "label": "公园"
+    },
+    {
+      "id": "stay",
+      "label": "住宿"
+    },
+    {
+      "id": "transit",
+      "label": "交通"
+    }
+  ],
+  "stops": [
+    {
+      "name": "布鲁塞尔机场 BRU",
+      "category": "transit",
+      "placeId": "brussels-01",
+      "placeName": "布鲁塞尔机场 BRU"
+    },
+    {
+      "name": "Courtyard Brussels EU",
+      "category": "stay",
+      "placeId": "brussels-02",
+      "placeName": "Courtyard Brussels EU"
+    },
+    {
+      "name": "圣于贝尔长廊",
+      "category": "market",
+      "placeId": "brussels-03",
+      "placeName": "圣于贝尔长廊"
+    },
+    {
+      "name": "布鲁塞尔大广场",
+      "category": "landmark",
+      "placeId": "brussels-04",
+      "placeName": "布鲁塞尔大广场",
+      "image": "/assets/brussels-grand-place.jpg",
+      "imageAlt": "布鲁塞尔大广场全景，市政厅尖塔与广场周围的历史建筑",
+      "credit": "Celuici / Wikimedia Commons · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg"
+    },
+    {
+      "name": "撒尿小童",
+      "category": "landmark",
+      "placeId": "brussels-05",
+      "placeName": "撒尿小童"
+    },
+    {
+      "name": "布鲁塞尔中央站 Brussels-Central",
+      "category": "transit",
+      "placeId": "belgium-central-out",
+      "placeName": "布鲁塞尔中央站 Brussels-Central"
+    },
+    {
+      "name": "布鲁日站 Brugge",
+      "category": "transit",
+      "placeId": "belgium-brugge-in",
+      "placeName": "布鲁日站 Brugge"
+    },
+    {
+      "name": "爱之湖与贝居安会院 Minnewater / Begijnhof",
+      "category": "park",
+      "placeId": "belgium-minnewater",
+      "placeName": "爱之湖与贝居安会院 Minnewater / Begijnhof"
+    },
+    {
+      "name": "玫瑰码头 Rozenhoedkaai",
+      "category": "landmark",
+      "placeId": "belgium-rozenhoedkaai",
+      "placeName": "玫瑰码头 Rozenhoedkaai"
+    },
+    {
+      "name": "城堡广场 Burg",
+      "category": "landmark",
+      "placeId": "belgium-burg",
+      "placeName": "城堡广场 Burg"
+    },
+    {
+      "name": "市集广场 Markt · 午餐",
+      "category": "market",
+      "placeId": "belgium-markt",
+      "placeName": "市集广场 Markt · 午餐"
+    },
+    {
+      "name": "根特圣彼得站 Gent-Sint-Pieters",
+      "category": "transit",
+      "placeId": "belgium-gent-in",
+      "placeName": "根特圣彼得站 Gent-Sint-Pieters"
+    },
+    {
+      "name": "圣巴夫主教座堂与三塔 Sint-Baafsplein",
+      "category": "landmark",
+      "placeId": "belgium-sint-baafs",
+      "placeName": "圣巴夫主教座堂与三塔 Sint-Baafsplein"
+    },
+    {
+      "name": "伯爵城堡 Gravensteen（外观）",
+      "category": "landmark",
+      "placeId": "belgium-gravensteen",
+      "placeName": "伯爵城堡 Gravensteen（外观）"
+    },
+    {
+      "name": "圣米迦勒桥与香草河岸 Sint-Michielsbrug / Graslei",
+      "category": "landmark",
+      "placeId": "belgium-graslei",
+      "placeName": "圣米迦勒桥与香草河岸 Sint-Michielsbrug / Graslei"
+    },
+    {
+      "name": "谷物广场 Korenmarkt · 早晚餐",
+      "category": "market",
+      "placeId": "belgium-korenmarkt",
+      "placeName": "谷物广场 Korenmarkt · 早晚餐"
+    }
+  ],
+  "image": "/assets/brussels-grand-place.jpg",
+  "imageAlt": "布鲁塞尔大广场全景，市政厅尖塔与广场周围的历史建筑"
 }

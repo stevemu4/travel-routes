@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "id": "nyhavn",
+    "label": "新港 Nyhavn",
+    "alt": "新港 Nyhavn实景照片",
+    "image": "/assets/faroe/nyhavn.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nyhavn,_Copenhagen,_20220618_1728_7354.jpg"
+  },
+  {
+    "id": "bour",
+    "label": "Bøur 小村",
+    "alt": "Bøur 小村实景照片",
+    "image": "/assets/faroe/bour.jpg",
+    "author": "Pouillof",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Village_of_B%C3%B8ur.jpg"
+  },
+  {
+    "id": "mulafossur",
+    "label": "Gásadalur · Múlafossur 瀑布",
+    "alt": "Gásadalur · Múlafossur 瀑布实景照片",
+    "image": "/assets/faroe/mulafossur.jpg",
+    "author": "briantoronto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mulafossur.jpg"
+  },
+  {
+    "id": "tralani",
+    "label": "Trælanípa 悬湖视角",
+    "alt": "Trælanípa 悬湖视角实景照片",
+    "image": "/assets/faroe/tralani.jpg",
+    "author": "Ekrem Canli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:S%C3%B8rv%C3%A1gsvatn_from_Tr%C3%A6lan%C3%ADpa.jpg"
+  },
+  {
+    "id": "mykines",
+    "label": "Mykines 海鹦岛",
+    "alt": "Mykines岛草坡上的海鹦",
+    "image": "/assets/faroe/mykines.jpg",
+    "author": "DavideGorla",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puffins_in_Mykines_02.jpg"
+  },
+  {
+    "id": "saksun",
+    "label": "Saksun 村落与湖湾",
+    "alt": "Saksun 村落与湖湾实景照片",
+    "image": "/assets/faroe/saksun.jpg",
+    "author": "MiroRosa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saksun,_Faroe_Islands.jpg"
+  },
+  {
+    "id": "tjornuvik",
+    "label": "Tjørnuvík 海滩",
+    "alt": "从Eiðiskollur远望Tjørnuvík村落与海湾",
+    "image": "/assets/faroe/tjornuvik.jpg",
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tjornuvik_from_Eidiskollur.jpg"
+  },
+  {
+    "id": "eidi",
+    "label": "Eiði 小村",
+    "alt": "Eiði 小村实景照片",
+    "image": "/assets/faroe/eidi.jpg",
+    "author": "Ekrem Canli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ei%C3%B0i_2022.jpg"
+  },
+  {
+    "id": "gjogv",
+    "label": "Gjógv 天然峡湾港口",
+    "alt": "Gjógv 天然峡湾港口实景照片",
+    "image": "/assets/faroe/gjogv.jpg",
+    "author": "Stig Nygaard",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gj%C3%B3gv-2.jpg"
+  },
+  {
+    "id": "kallur",
+    "label": "Kallur 灯塔",
+    "alt": "Kallur 灯塔实景照片",
+    "image": "/assets/faroe/kallur.jpg",
+    "author": "Ekrem Canli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kallur_kalsoy_2.jpg"
+  },
+  {
+    "id": "bond",
+    "label": "James Bond 007 纪念墓碑",
+    "alt": "James Bond 007 纪念墓碑实景照片",
+    "image": "/assets/faroe/bond.jpg",
+    "author": "Ekrem Canli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:James_bond_tombstone_kalsoy.jpg"
+  },
+  {
+    "id": "mikladalur",
+    "label": "Mikladalur · 海豹女雕像",
+    "alt": "Mikladalur · 海豹女雕像实景照片",
+    "image": "/assets/faroe/mikladalur.jpg",
+    "author": "lamblukas",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Seal_Woman,_Mikladalur,_Kalsoy,_Faroe_Islands.jpg"
+  },
+  {
+    "id": "tinganes",
+    "label": "Tinganes · 托尔斯港老城",
+    "alt": "Tinganes · 托尔斯港老城实景照片",
+    "image": "/assets/faroe/tinganes.jpg",
+    "author": "Erik Christensen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tinganes,_T%C3%B3rshavn_2004.1.jpg"
+  },
+  {
+    "id": "kirkjubour",
+    "label": "Kirkjubøur 历史村落",
+    "alt": "Kirkjubøur 历史村落实景照片",
+    "image": "/assets/faroe/kirkjubour.jpg",
+    "author": "Ymblanter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kirkjub%C3%B8ur_Panorama_seen_from_Kirkjub%C3%B8ur_6_to_the_northwest.jpg"
+  },
+  {
+    "id": "kongens",
+    "label": "国王新广场 Kongens Nytorv",
+    "alt": "国王新广场 Kongens Nytorv实景照片",
+    "image": "/assets/faroe/kongens.jpg",
+    "author": "Dicklyon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kongens_Nytorv_pano.jpg"
+  },
+  {
+    "id": "torvehallerne",
+    "label": "Torvehallerne 市集",
+    "alt": "Torvehallerne 市集实景照片",
+    "image": "/assets/faroe/torvehallerne.jpg",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Copenhagen_Torvehallerne_(30267894558).jpg"
+  },
+  {
+    "id": "garden",
+    "label": "国王花园 Kongens Have",
+    "alt": "国王花园 Kongens Have实景照片",
+    "image": "/assets/faroe/garden.jpg",
+    "author": "Cederskjold",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_King%27s_Garden_and_Rosenborg_Castle_-_Copenhagen.jpg"
+  },
+  {
+    "id": "stroget",
+    "label": "Strøget 购物街",
+    "alt": "Strøget步行街上的Amagertorv广场夜景",
+    "image": "/assets/faroe/stroget.jpg",
+    "author": "Thomas Cummins from San Antonio, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amagertorv_in_Copenhagen_by_night..jpg"
+  }
+]

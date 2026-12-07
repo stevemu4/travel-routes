@@ -1,9 +1,14 @@
 {
-  "title": "",
-  "headline": "",
-  "description": "",
-  "lastUpdated": "",
-  "origin": "",
-  "socialImage": "",
-  "routes": []
+  "title": "旅行路线",
+  "headline": "下一趟，从这里找到灵感。",
+  "description": "这里收纳每次旅行的路线、每日停靠点与住宿安排。打开一张地图，就能顺着行程出发。",
+  "lastUpdated": "2026 年 11 月",
+  "origin": "https://travel.auspex-ai.cn",
+  "socialImage": "/assets/og-home.png",
+  "routes": [
+    "iceland",
+    "brussels",
+    "paris",
+    "faroe"
+  ]
 }

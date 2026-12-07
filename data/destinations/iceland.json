@@ -1,9 +1,245 @@
 {
-  "label": "",
-  "english": "",
-  "image": "",
-  "imageAlt": "",
-  "intro": "",
-  "categories": [],
-  "stops": []
+  "label": "冰岛",
+  "english": "ICELAND",
+  "image": "/assets/iceland-landscape.jpg",
+  "imageAlt": "冰岛蝙蝠山与黑沙海岸",
+  "intro": "沿着南岸向东，从黄金圈的瀑布与温泉，到黑沙海岸、冰川和霍芬，再慢慢折返。",
+  "categories": [
+    {
+      "id": "waterfall",
+      "label": "瀑布"
+    },
+    {
+      "id": "glacier",
+      "label": "冰川与冰湖"
+    },
+    {
+      "id": "coast",
+      "label": "海岸"
+    },
+    {
+      "id": "landscape",
+      "label": "峡谷与地貌"
+    },
+    {
+      "id": "hot-spring",
+      "label": "温泉与地热"
+    },
+    {
+      "id": "food",
+      "label": "吃饭与补给"
+    },
+    {
+      "id": "stay",
+      "label": "住宿"
+    },
+    {
+      "id": "transit",
+      "label": "交通"
+    }
+  ],
+  "stops": [
+    {
+      "name": "凯夫拉维克机场 KEF",
+      "category": "transit",
+      "placeId": "iceland-01",
+      "placeName": "凯夫拉维克机场 KEF"
+    },
+    {
+      "name": "Midgardur by Center Hotels",
+      "category": "stay",
+      "placeId": "iceland-02",
+      "placeName": "Midgardur by Center Hotels"
+    },
+    {
+      "name": "辛格维利尔国家公园",
+      "category": "landscape",
+      "placeId": "iceland-03",
+      "placeName": "辛格维利尔国家公园"
+    },
+    {
+      "name": "Brúarfoss 蓝色秘境瀑布",
+      "category": "waterfall",
+      "placeId": "iceland-04",
+      "placeName": "Brúarfoss 蓝色秘境瀑布"
+    },
+    {
+      "name": "盖歇尔间歇泉",
+      "category": "hot-spring",
+      "placeId": "iceland-05",
+      "placeName": "盖歇尔间歇泉"
+    },
+    {
+      "name": "黄金瀑布 Gullfoss",
+      "category": "waterfall",
+      "placeId": "iceland-06",
+      "placeName": "黄金瀑布 Gullfoss"
+    },
+    {
+      "name": "秘密温泉 Secret Lagoon",
+      "category": "hot-spring",
+      "placeId": "iceland-07",
+      "placeName": "秘密温泉 Secret Lagoon"
+    },
+    {
+      "name": "Inga Guesthouse（Kálfholt 农场）",
+      "category": "stay",
+      "placeId": "iceland-08",
+      "placeName": "Inga Guesthouse（Kálfholt 农场）"
+    },
+    {
+      "name": "塞里雅兰瀑布",
+      "category": "waterfall",
+      "placeId": "iceland-09",
+      "placeName": "塞里雅兰瀑布"
+    },
+    {
+      "name": "Gljúfrabúi 岩缝瀑布",
+      "category": "waterfall",
+      "placeId": "iceland-10",
+      "placeName": "Gljúfrabúi 岩缝瀑布"
+    },
+    {
+      "name": "斯科加瀑布 Skógafoss",
+      "category": "waterfall",
+      "image": "/assets/skogafoss.jpg",
+      "imageAlt": "斯科加瀑布从覆有绿苔的岩壁倾泻而下",
+      "credit": "Didier Trécherel",
+      "source": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_-_Front_view.jpg",
+      "placeId": "iceland-11",
+      "placeName": "斯科加瀑布 Skógafoss"
+    },
+    {
+      "name": "Kvernufoss 科维努瀑布",
+      "category": "waterfall",
+      "placeId": "iceland-12",
+      "placeName": "Kvernufoss 科维努瀑布"
+    },
+    {
+      "name": "Sólheimajökull 冰川舌（可选）",
+      "category": "glacier",
+      "placeId": "iceland-13",
+      "placeName": "Sólheimajökull 冰川舌（可选）"
+    },
+    {
+      "name": "迪霍拉里 Dyrhólaey",
+      "category": "coast",
+      "placeId": "iceland-14",
+      "placeName": "迪霍拉里 Dyrhólaey"
+    },
+    {
+      "name": "雷尼斯黑沙滩",
+      "category": "coast",
+      "placeId": "iceland-15",
+      "placeName": "雷尼斯黑沙滩"
+    },
+    {
+      "name": "The Fox Hostel（Hrífunes）",
+      "category": "stay",
+      "placeId": "iceland-16",
+      "placeName": "The Fox Hostel（Hrífunes）"
+    },
+    {
+      "name": "Eldhraun 苔藓熔岩原",
+      "category": "landscape",
+      "placeId": "iceland-17",
+      "placeName": "Eldhraun 苔藓熔岩原"
+    },
+    {
+      "name": "Fjaðrárgljúfur 羽毛河大峡谷",
+      "category": "landscape",
+      "placeId": "iceland-18",
+      "placeName": "Fjaðrárgljúfur 羽毛河大峡谷"
+    },
+    {
+      "name": "黑瀑布 Svartifoss",
+      "category": "waterfall",
+      "placeId": "iceland-19",
+      "placeName": "黑瀑布 Svartifoss"
+    },
+    {
+      "name": "Fjallsárlón 冰河湖",
+      "category": "glacier",
+      "placeId": "iceland-20",
+      "placeName": "Fjallsárlón 冰河湖"
+    },
+    {
+      "name": "杰古沙龙冰河湖",
+      "category": "glacier",
+      "image": "/assets/jokulsarlon.jpg",
+      "imageAlt": "杰古沙龙冰河湖中漂浮的蓝色冰山",
+      "credit": "Jakub Hałun",
+      "source": "https://commons.wikimedia.org/wiki/File:J%C3%B6kuls%C3%A1rl%C3%B3n_glacier_lagoon,_Iceland,_20240718_1606_2317.jpg",
+      "placeId": "iceland-21",
+      "placeName": "杰古沙龙冰河湖"
+    },
+    {
+      "name": "钻石冰沙滩",
+      "category": "coast",
+      "placeId": "iceland-22",
+      "placeName": "钻石冰沙滩"
+    },
+    {
+      "name": "Höfn · Dyngja + Apotek",
+      "category": "stay",
+      "placeId": "iceland-23",
+      "placeName": "Höfn · Dyngja + Apotek"
+    },
+    {
+      "name": "Vestrahorn 蝙蝠山 / Stokksnes",
+      "category": "coast",
+      "image": "/assets/iceland-landscape.jpg",
+      "imageAlt": "冰岛蝙蝠山与黑沙海岸",
+      "credit": "Andrew H / Unsplash",
+      "source": "https://unsplash.com/photos/Z5uRo6YVEPs",
+      "placeId": "iceland-24",
+      "placeName": "Vestrahorn 蝙蝠山 / Stokksnes"
+    },
+    {
+      "name": "Höfn 小镇 · 龙虾午餐",
+      "category": "food",
+      "placeId": "iceland-25",
+      "placeName": "Höfn 小镇 · 龙虾午餐"
+    },
+    {
+      "name": "冰河湖二刷",
+      "category": "glacier",
+      "image": "/assets/jokulsarlon.jpg",
+      "imageAlt": "杰古沙龙冰河湖中漂浮的蓝色冰山",
+      "credit": "Jakub Hałun",
+      "source": "https://commons.wikimedia.org/wiki/File:J%C3%B6kuls%C3%A1rl%C3%B3n_glacier_lagoon,_Iceland,_20240718_1606_2317.jpg",
+      "placeId": "iceland-21",
+      "placeName": "杰古沙龙冰河湖"
+    },
+    {
+      "name": "Hotel Smyrlabjörg",
+      "category": "stay",
+      "placeId": "iceland-26",
+      "placeName": "Hotel Smyrlabjörg"
+    },
+    {
+      "name": "卡特拉冰洞集合点（Vík）",
+      "category": "glacier",
+      "placeId": "iceland-27",
+      "placeName": "卡特拉冰洞集合点（Vík）"
+    },
+    {
+      "name": "Black Beach Suites",
+      "category": "stay",
+      "placeId": "iceland-28",
+      "placeName": "Black Beach Suites"
+    },
+    {
+      "name": "天空泻湖 Sky Lagoon",
+      "category": "hot-spring",
+      "placeId": "iceland-29",
+      "placeName": "天空泻湖 Sky Lagoon"
+    },
+    {
+      "name": "Midgardur by Center Hotels",
+      "category": "stay",
+      "placeId": "iceland-02",
+      "placeName": "Midgardur by Center Hotels"
+    }
+  ]
 }

@@ -1,9 +1,155 @@
 {
-  "label": "",
-  "english": "",
-  "intro": "",
-  "image": "",
-  "imageAlt": "",
-  "categories": [],
-  "stops": []
+  "label": "巴黎",
+  "english": "PARIS",
+  "intro": "两人巴黎支线，与布鲁塞尔支线同期并行。三晚住布洛涅，博物馆与城市散步之间留出换乘和休息。",
+  "image": "/assets/paris-seine.jpg",
+  "imageAlt": "从塞纳河畔望向日间的埃菲尔铁塔",
+  "categories": [
+    {
+      "id": "landmark",
+      "label": "地标与教堂"
+    },
+    {
+      "id": "museum",
+      "label": "博物馆"
+    },
+    {
+      "id": "park",
+      "label": "花园"
+    },
+    {
+      "id": "market",
+      "label": "街区与购物"
+    },
+    {
+      "id": "food",
+      "label": "餐饮"
+    },
+    {
+      "id": "activity",
+      "label": "游船"
+    },
+    {
+      "id": "stay",
+      "label": "住宿"
+    },
+    {
+      "id": "transit",
+      "label": "交通"
+    }
+  ],
+  "stops": [
+    {
+      "name": "布鲁塞尔机场 BRU",
+      "category": "transit",
+      "placeId": "paris-bru",
+      "placeName": "布鲁塞尔机场 BRU"
+    },
+    {
+      "name": "布鲁塞尔南站 Bruxelles-Midi",
+      "category": "transit",
+      "placeId": "paris-midi",
+      "placeName": "布鲁塞尔南站 Bruxelles-Midi"
+    },
+    {
+      "name": "巴黎北站 Gare du Nord",
+      "category": "transit",
+      "placeId": "paris-nord",
+      "placeName": "巴黎北站 Gare du Nord"
+    },
+    {
+      "name": "布洛涅酒店 · DoubleTree Paris Boulogne（待核对）",
+      "category": "stay",
+      "placeId": "paris-hotel",
+      "placeName": "布洛涅酒店 · DoubleTree Paris Boulogne（待核对）"
+    },
+    {
+      "name": "凯旋门 Arc de Triomphe",
+      "category": "landmark",
+      "placeId": "paris-arc",
+      "placeName": "凯旋门 Arc de Triomphe"
+    },
+    {
+      "name": "香榭丽舍大道 Champs-Élysées",
+      "category": "landmark",
+      "placeId": "paris-champs",
+      "placeName": "香榭丽舍大道 Champs-Élysées"
+    },
+    {
+      "name": "夏乐宫与特罗卡德罗 Trocadéro",
+      "category": "landmark",
+      "placeId": "paris-trocadero",
+      "placeName": "夏乐宫与特罗卡德罗 Trocadéro"
+    },
+    {
+      "name": "埃菲尔铁塔 Tour Eiffel",
+      "category": "landmark",
+      "placeId": "paris-eiffel",
+      "placeName": "埃菲尔铁塔 Tour Eiffel",
+      "image": "/assets/paris-seine.jpg",
+      "imageAlt": "从塞纳河畔望向日间的埃菲尔铁塔",
+      "credit": "Udit Kapoor / Wikimedia Commons · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_from_Seine_river.jpg"
+    },
+    {
+      "name": "卢浮宫 Musée du Louvre",
+      "category": "museum",
+      "placeId": "paris-louvre",
+      "placeName": "卢浮宫 Musée du Louvre"
+    },
+    {
+      "name": "卢浮宫周边午餐（餐厅待定）",
+      "category": "food",
+      "placeId": "paris-lunch-louvre",
+      "placeName": "卢浮宫周边午餐（餐厅待定）"
+    },
+    {
+      "name": "杜乐丽花园 Jardin des Tuileries",
+      "category": "park",
+      "placeId": "paris-tuileries",
+      "placeName": "杜乐丽花园 Jardin des Tuileries"
+    },
+    {
+      "name": "玛黑区 Le Marais",
+      "category": "market",
+      "placeId": "paris-marais",
+      "placeName": "玛黑区 Le Marais"
+    },
+    {
+      "name": "塞纳河游船（码头待确认）",
+      "category": "activity",
+      "placeId": "paris-cruise",
+      "placeName": "塞纳河游船（码头待确认）"
+    },
+    {
+      "name": "法餐晚餐（餐厅待定）",
+      "category": "food",
+      "placeId": "paris-dinner",
+      "placeName": "法餐晚餐（餐厅待定）"
+    },
+    {
+      "name": "奥赛博物馆 Musée d’Orsay",
+      "category": "museum",
+      "placeId": "paris-orsay",
+      "placeName": "奥赛博物馆 Musée d’Orsay"
+    },
+    {
+      "name": "奥赛周边午餐（餐厅待定）",
+      "category": "food",
+      "placeId": "paris-lunch-orsay",
+      "placeName": "奥赛周边午餐（餐厅待定）"
+    },
+    {
+      "name": "巴黎圣母院 Notre-Dame de Paris",
+      "category": "landmark",
+      "placeId": "paris-notredame",
+      "placeName": "巴黎圣母院 Notre-Dame de Paris"
+    },
+    {
+      "name": "圣礼拜堂 Sainte-Chapelle",
+      "category": "landmark",
+      "placeId": "paris-chapelle",
+      "placeName": "圣礼拜堂 Sainte-Chapelle"
+    }
+  ]
 }

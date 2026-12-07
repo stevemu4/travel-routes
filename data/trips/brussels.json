@@ -1,26 +1,398 @@
 {
-  "slug": "",
-  "visibility": "",
-  "title": "",
-  "shortTitle": "",
-  "pageTitle": "",
-  "dateRange": "",
-  "year": 0,
-  "timezone": "",
-  "timezoneLabel": "",
-  "travelMode": "",
-  "liveLinks": [],
-  "prep": [],
-  "daysLabel": "",
-  "summary": "",
-  "routeLine": "",
-  "description": "",
-  "totalDistance": "",
-  "socialImage": "",
+  "slug": "brussels",
+  "visibility": "public",
+  "title": "布鲁塞尔两晚 · 布鲁日与根特",
+  "shortTitle": "布鲁塞尔",
+  "pageTitle": "比利时三城 · 10/9–10/11",
+  "dateRange": "2026/10/9 – 10/11",
+  "year": 2026,
+  "timezone": "Europe/Brussels",
+  "timezoneLabel": "布鲁塞尔当地时间",
+  "travelMode": "transit",
+  "liveLinks": [
+    {
+      "label": "STIB 地铁公交",
+      "url": "https://www.stib-mivb.be/"
+    },
+    {
+      "label": "机场航班动态",
+      "url": "https://www.brusselsairport.be/en/passengers/flights"
+    },
+    {
+      "label": "SNCB 火车时刻与购票",
+      "url": "https://www.belgiantrain.be/en"
+    },
+    {
+      "label": "SNCB 分段车票规则",
+      "url": "https://www.belgiantrain.be/en/support/faq/faq-tickets-and-railcards/faq-validity-restrictions"
+    },
+    {
+      "label": "De Lijn 根特公交电车",
+      "url": "https://www.delijn.be/en/"
+    },
+    {
+      "label": "布鲁日官方步行指南",
+      "url": "https://www.visitbruges.be/en/things-to-do/discover-bruges-on-foot"
+    },
+    {
+      "label": "根特圣米迦勒桥与老城",
+      "url": "https://visit.gent.be/en/see-do/st-michaels-bridge-romantic-ghent"
+    },
+    {
+      "label": "10/3–18 机场铁路施工",
+      "url": "https://www.belgiantrain.be/fr/news/works-brussels-airport-zaventem"
+    }
+  ],
+  "prep": [
+    {
+      "text": "核实 10/10 三段火车：Brussels-Central → Brugge → Gent-Sint-Pieters → Brussels-Central，查看周末施工；按各段购票，不用一张直达票中途出站游玩",
+      "kind": "task",
+      "due": "2026-10-09"
+    },
+    {
+      "text": "查好 Gent-Sint-Pieters 往返老城的 De Lijn 当日路线；步行、雨天和列车延误留出余量",
+      "kind": "task",
+      "due": "2026-10-09"
+    },
+    {
+      "text": "10/3–18 机场铁路施工：确认 10/11 08:45 前出门的机场接送，若坐火车重新核对实际时刻与换乘",
+      "kind": "task",
+      "due": "2026-10-09"
+    },
+    {
+      "text": "退税单据集中放一个袋子",
+      "kind": "item"
+    }
+  ],
+  "daysLabel": "3 DAYS",
+  "summary": "布鲁塞尔住两晚 · 10/10 布鲁日＋根特一日游 · 火车与步行",
+  "routeLine": "布鲁塞尔 → 布鲁日 → 根特 → 布鲁塞尔 → 机场",
+  "description": "以布鲁塞尔为住宿基地：10/9 老城散步，10/10 乘火车游布鲁日与根特、当晚回原酒店，10/11 返程。",
+  "totalDistance": "城际火车 + 老城步行",
+  "socialImage": "/assets/og-home.png",
   "theme": {
-    "deep": "",
-    "accent": ""
+    "deep": "#181a3d",
+    "accent": "#6967e8"
   },
-  "emergency": [],
-  "days": []
+  "emergency": [
+    {
+      "label": "欧盟通用紧急电话",
+      "value": "112",
+      "tel": "112"
+    },
+    {
+      "label": "比利时警察（紧急援助）",
+      "value": "101",
+      "tel": "101"
+    },
+    {
+      "label": "中国驻比利时大使馆领事保护",
+      "value": "出发前在使馆官网核实值班电话，存进手机",
+      "url": "http://be.china-embassy.gov.cn/"
+    },
+    {
+      "label": "外交部全球领保热线",
+      "value": "+86 10 12308",
+      "tel": "+861012308"
+    }
+  ],
+  "days": [
+    {
+      "d": "10/9 周五",
+      "t": "落地 · 入住 · 大广场",
+      "km": "机场到市区约 15 km",
+      "c": "#e76ba5",
+      "start": "12:55",
+      "s": [
+        {
+          "n": "布鲁塞尔机场 BRU",
+          "ll": [
+            50.901,
+            4.4856
+          ],
+          "drive": 0,
+          "stay": 60,
+          "x": "FI554 12:55 落地，取行李出关约 1 小时。四人带大件行李可打车到原酒店，车程先按 30–45 分钟留量。10/3–18 机场铁路施工，部分列车减少或改线；若坐火车，按 SNCB 当日查询结果安排，不沿用平日约 20 分钟的估计。",
+          "id": "stop-0c8a9120ae95e9d1"
+        },
+        {
+          "n": "Courtyard Brussels EU",
+          "ll": [
+            50.8461,
+            4.3722
+          ],
+          "bed": true,
+          "drive": 30,
+          "stay": 60,
+          "x": "Rue Joseph II 32，欧盟区，地铁 Arts-Loi / Maelbeek 步行可达。两间 Twin，已预付、不含早餐。放下行李歇一小时再出门。",
+          "id": "stop-05ac63faa6ab21b7"
+        },
+        {
+          "n": "圣于贝尔长廊",
+          "ll": [
+            50.848,
+            4.3549
+          ],
+          "drive": 20,
+          "stay": 40,
+          "x": "1847 年的玻璃拱顶商业长廊，巧克力店集中在这里。冰岛回来第一顿正经饭可以在附近解决。",
+          "id": "stop-27c13eb66587bde0"
+        },
+        {
+          "n": "布鲁塞尔大广场",
+          "ll": [
+            50.8467,
+            4.3525
+          ],
+          "drive": 5,
+          "stay": 60,
+          "x": "市政厅与行会大楼围合的广场。天黑后亮灯更好看，10 月上旬日落约 19:00，可以傍晚来、待到亮灯。",
+          "id": "stop-88f55bb97f08a970"
+        },
+        {
+          "n": "撒尿小童",
+          "ll": [
+            50.845,
+            4.35
+          ],
+          "drive": 5,
+          "stay": 15,
+          "pri": "opt",
+          "x": "离大广场步行 5 分钟，比想象中小得多，看一眼就走。沿途是华夫饼和薯条店。",
+          "id": "stop-184ba054cb8d18b4"
+        },
+        {
+          "n": "Courtyard Brussels EU",
+          "ll": [
+            50.8461,
+            4.3722
+          ],
+          "bed": true,
+          "drive": 20,
+          "stay": 0,
+          "x": "搭地铁或步行回酒店。明天 07:30 左右出发布鲁日＋根特，今晚查好三段火车和根特市内交通、准备早餐与轻便雨具，大件行李留在酒店。",
+          "id": "stop-05ac63faa6ab21b7-2"
+        }
+      ]
+    },
+    {
+      "d": "10/10 周六",
+      "t": "布鲁日 · 根特 · 返回布鲁塞尔",
+      "km": "火车三段 · 步行约 8–10 km",
+      "c": "#ee9647",
+      "start": "07:30",
+      "s": [
+        {
+          "n": "Courtyard Brussels EU",
+          "ll": [
+            50.8461,
+            4.3722
+          ],
+          "drive": 0,
+          "stay": 0,
+          "x": "07:30 左右出发，早餐提前解决，大件行李留在原酒店。今天先布鲁日、再根特，晚上回这里；以下时间轴是含用餐、候车的建议节奏，不是已确认车次。全日步行预计约 8–10 km，若雨大或列车延误，减少可选停留。",
+          "id": "stop-be-1010-hotel-start"
+        },
+        {
+          "n": "布鲁塞尔中央站 Brussels-Central",
+          "ll": [
+            50.8455,
+            4.3571
+          ],
+          "drive": 25,
+          "stay": 20,
+          "x": "酒店步行或地铁到中央站，预留约 25 分钟；进站再留 20 分钟找站台。目标搭乘 08:00–08:30 间去 Brugge 的 IC，以 10/10 SNCB 实际班次为准。三段分别购票：Brussels-Central → Brugge、Brugge → Gent-Sint-Pieters、Gent-Sint-Pieters → Brussels-Central；票价按人数、年龄和当日票种查询。",
+          "id": "stop-be-1010-central-out"
+        },
+        {
+          "n": "布鲁日站 Brugge",
+          "ll": [
+            51.1972,
+            3.2172
+          ],
+          "drive": 70,
+          "stay": 5,
+          "x": "计划约 09:30 抵达。Brussels–Brugge 官方平均约 1 小时 04 分，此处按约 70 分钟安排；出发前查周末施工与实际车次。认准 Brugge，不是 Brugge-Sint-Pieters。出站步行进入老城。",
+          "id": "stop-be-1010-brugge-in"
+        },
+        {
+          "n": "爱之湖与贝居安会院 Minnewater / Begijnhof",
+          "ll": [
+            51.201,
+            3.2226
+          ],
+          "drive": 15,
+          "stay": 35,
+          "x": "从车站沿爱之湖向贝居安会院走，湖畔、桥和白色院落是上午的第一段散步。以户外游览为主，院落如有礼拜或限行则从外围经过，不安排室内参观。",
+          "id": "stop-be-1010-minnewater"
+        },
+        {
+          "n": "玫瑰码头 Rozenhoedkaai",
+          "ll": [
+            51.2072,
+            3.2269
+          ],
+          "drive": 15,
+          "stay": 25,
+          "x": "经圣母教堂外侧和 Dijver 运河来到玫瑰码头，拍河道转角与老房子。基础行程不含游船；若想坐船，用它替换一段闲逛，并确保约 13:30 回到火车站，不额外挤进原计划。",
+          "id": "stop-be-1010-rozenhoedkaai"
+        },
+        {
+          "n": "城堡广场 Burg",
+          "ll": [
+            51.2088,
+            3.2269
+          ],
+          "drive": 5,
+          "stay": 20,
+          "x": "看市政厅与圣血教堂外观，停留拍照即可。今天不同时安排教堂入内、钟楼登顶和博物馆，留足下午根特的时间。",
+          "id": "stop-be-1010-burg"
+        },
+        {
+          "n": "市集广场 Markt · 午餐",
+          "ll": [
+            51.2089,
+            3.2244
+          ],
+          "drive": 5,
+          "stay": 70,
+          "x": "看钟楼和广场后，在附近找午餐，留约 1 小时吃饭休息。不预设具体餐厅预约；若遇排队换一家。此处包含用餐时间，约 12:40–13:00 结束后往车站走。",
+          "id": "stop-be-1010-markt"
+        },
+        {
+          "n": "布鲁日站 Brugge",
+          "ll": [
+            51.1972,
+            3.2172
+          ],
+          "drive": 25,
+          "stay": 15,
+          "x": "步行回车站，预留 15 分钟候车。目标约 13:00–13:45 之间乘车去 Gent-Sint-Pieters；以当天时刻为准。布鲁日若晚点，优先压缩根特城堡外观和购物，不把返程拖到末班车。",
+          "id": "stop-be-1010-brugge-out"
+        },
+        {
+          "n": "根特圣彼得站 Gent-Sint-Pieters",
+          "ll": [
+            51.0357,
+            3.7107
+          ],
+          "drive": 30,
+          "stay": 5,
+          "x": "Brugge → Gent-Sint-Pieters 先按约 30 分钟车程规划，实际车次另查。出站用 De Lijn 查询到老城的当日公交/电车，不照搬旧攻略的线路号；全程步行到老城约 35–40 分钟，也可四人打车，后段按约 35 分钟留量。",
+          "id": "stop-be-1010-gent-in"
+        },
+        {
+          "n": "圣巴夫主教座堂与三塔 Sint-Baafsplein",
+          "ll": [
+            51.0531,
+            3.7251
+          ],
+          "drive": 35,
+          "stay": 35,
+          "x": "从圣巴夫主教座堂广场出发，看主教座堂、钟楼、圣尼古拉斯教堂的老城轴线，以外观散步为主。《神秘的羔羊》付费展不含在本次时间里；如特别想看，需要另订时段并替换后续一站。",
+          "id": "stop-be-1010-sint-baafs"
+        },
+        {
+          "n": "伯爵城堡 Gravensteen（外观）",
+          "ll": [
+            51.0574,
+            3.7207
+          ],
+          "drive": 12,
+          "stay": 25,
+          "x": "沿老城走到河边城堡，看城门、石墙和护城河外观，不入内。时间紧或下雨可以跳过，直接到圣米迦勒桥和河岸。",
+          "id": "stop-be-1010-gravensteen",
+          "pri": "opt"
+        },
+        {
+          "n": "圣米迦勒桥与香草河岸 Sint-Michielsbrug / Graslei",
+          "ll": [
+            51.054,
+            3.7208
+          ],
+          "drive": 8,
+          "stay": 70,
+          "x": "在桥上看三塔同框，再沿 Graslei / Korenlei 河岸慢走、喝咖啡。这里是根特重点，安排约 70 分钟拍照休息。基础计划不等夜景，留足吃饭和回程时间。",
+          "id": "stop-be-1010-graslei"
+        },
+        {
+          "n": "谷物广场 Korenmarkt · 早晚餐",
+          "ll": [
+            51.0545,
+            3.7215
+          ],
+          "drive": 5,
+          "stay": 55,
+          "x": "约 17:00–18:00 在老城吃一顿早晚餐；优先选已开门、无需排队的店。若正餐尚未营业就简单吃点，回布鲁塞尔再补。结束后直接回 Gent-Sint-Pieters，想购物放在这段机动时间里。",
+          "id": "stop-be-1010-korenmarkt"
+        },
+        {
+          "n": "根特圣彼得站 Gent-Sint-Pieters",
+          "ll": [
+            51.0357,
+            3.7107
+          ],
+          "drive": 35,
+          "stay": 15,
+          "x": "公交/电车或打车回站，路程按约 35 分钟估算，再留 15 分钟候车。目标乘 18:30–19:15 间回 Brussels-Central 的火车；提前查好至少两个可用班次。",
+          "id": "stop-be-1010-gent-out"
+        },
+        {
+          "n": "布鲁塞尔中央站 Brussels-Central",
+          "ll": [
+            50.8455,
+            4.3571
+          ],
+          "drive": 45,
+          "stay": 0,
+          "x": "根特到布鲁塞尔官方平均约 36 分钟，此处按约 45 分钟规划；认准 Brussels-Central 下车。再步行或搭地铁回原酒店，若当天延误，以实际返程时间为准。",
+          "id": "stop-be-1010-central-in"
+        },
+        {
+          "n": "Courtyard Brussels EU",
+          "ll": [
+            50.8461,
+            4.3722
+          ],
+          "drive": 25,
+          "stay": 0,
+          "x": "目标约 20:00–20:30 回到同一家酒店，不换住处。收好行李，确认次日去机场的车；机场铁路 10/3–18 有施工，若改坐火车请重新查时刻。次日仍按 08:45 前出门安排。",
+          "id": "stop-dcaa91ab62736366",
+          "bed": true
+        }
+      ]
+    },
+    {
+      "d": "10/11 周日",
+      "t": "去机场 · 返程",
+      "km": "市区到机场约 15 km",
+      "c": "#d9614c",
+      "start": "08:45",
+      "s": [
+        {
+          "n": "Courtyard Brussels EU",
+          "ll": [
+            50.8461,
+            4.3722
+          ],
+          "drive": 0,
+          "stay": 0,
+          "x": "08:45 前退房出发，优先提前确认机场接送，按 30–45 分钟车程留量。10/3–18 机场铁路施工，若坐火车必须重新查询当日班次、换乘和总耗时，不直接套用平日 20–25 分钟。",
+          "id": "stop-803759dd9d3177d9"
+        },
+        {
+          "n": "布鲁塞尔机场 BRU",
+          "ll": [
+            50.901,
+            4.4856
+          ],
+          "drive": 45,
+          "stay": 0,
+          "close": "09:50",
+          "x": "HO1660 12:20 起飞，国际航班建议提前 2.5 小时到。退税在安检前办理，预留 30 分钟。",
+          "id": "stop-f2d98f53f1d12934"
+        }
+      ]
+    }
+  ]
 }
